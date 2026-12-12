@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивная новогодняя открытка · Школа №36 (Липецк)</title>
+<meta name="description" content="Интерактивная новогодняя открытка школы №36 города Липецка: анимированная ёлка, мини-игра «Поймай подарок», сюрпризы и письмо Деду Морозу. Новогодний марафон, задание №2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#06122b; --night2:#0a1e44; --deep:#0d2a5c;
+  --gold:#ffd76a; --gold2:#ffb52e; --cream:#fff6e3; --paper:#fffaf0;
+  --red:#e63950; --red2:#ff5d73; --green:#1fae6b; --green2:#0f7a4c;
+  --ink:#16233f; --muted:#5b6b8c; --glass:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.16); --radius:24px;
+  --shadow:0 24px 60px rgba(2,6,23,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:#eef2ff; background:
+    radial-gradient(1200px 600px at 80% -5%, #26437e 0%, transparent 60%),
+    radial-gradient(900px 500px at 10% 10%, #173364 0%, transparent 55%),
+    linear-gradient(180deg,var(--night) 0%,var(--night2) 45%,#081736 100%);
+  min-height:100vh; overflow-x:hidden;
+}
+::selection{background:var(--gold);color:#3a2a00}
+#snowCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.8;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 32% 8%,#ffe9a8 50%,transparent 51%),
+    radial-gradient(2px 2px at 55% 22%,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 74% 12%,#fff 50%,transparent 51%),
+    radial-gradient(2px 2px at 88% 30%,#cfe4ff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 38%,#fff 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 6% 46%,#fff 50%,transparent 51%),
+    radial-gradient(2px 2px at 95% 58%,#fff 50%,transparent 51%);
+  animation:twinkle 3.2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.45}to{opacity:.95}}
+.wrap{position:relative;z-index:2;width:min(1180px,92%);margin:0 auto}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:10px}
+
+/* ===== Гирлянда сверху ===== */
+.garland{position:relative;z-index:5;display:flex;justify-content:space-between;padding:0 3%;height:34px;pointer-events:none}
+.garland i{width:9px;height:9px;border-radius:50%;background:var(--c,#ffd76a);box-shadow:0 0 12px 3px var(--c,#ffd76a);margin-top:10px;animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.45;transform:translateY(0)}to{opacity:1;transform:translateY(3px)}}
+
+/* ===== Шапка ===== */
+header{position:sticky;top:12px;z-index:50;margin-top:6px}
+.nav{display:flex;align-items:center;gap:16px;justify-content:space-between;
+  background:rgba(9,22,52,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--border);border-radius:20px;padding:10px 18px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800}
+.logo-star{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:14px;
+  background:linear-gradient(145deg,#ffe29a,#ffb52e);color:#6b4a00;font-size:22px;
+  box-shadow:0 6px 18px rgba(255,181,46,.45);animation:spinStar 9s linear infinite}
+@keyframes spinStar{to{transform:rotate(360deg)}}
+.logo small{display:block;font-size:11px;font-weight:600;color:#a9bcdf;letter-spacing:.04em}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{text-decoration:none;font-size:14px;font-weight:700;color:#c9d8f5;padding:8px 12px;border-radius:12px;transition:.2s}
+.nav-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:9px;border:none;border-radius:16px;
+  padding:13px 22px;font-size:15px;font-weight:800;text-decoration:none;transition:.2s;justify-content:center}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(145deg,#ffe29a,var(--gold2));color:#4a3200;box-shadow:0 10px 24px rgba(255,181,46,.4)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(255,181,46,.5)}
+.btn-red{background:linear-gradient(145deg,var(--red2),var(--red));color:#fff;box-shadow:0 10px 24px rgba(230,57,80,.4)}
+.btn-red:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid var(--border)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn-sm{padding:9px 16px;font-size:13.5px;border-radius:13px}
+
+/* ===== Герой ===== */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:52px 0 30px}
+.badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,215,106,.14);
+  border:1px solid rgba(255,215,106,.45);color:var(--gold);font-weight:800;font-size:13px;
+  letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;border-radius:999px}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(44px,6.2vw,76px);line-height:1.02;font-weight:700;margin:20px 0 16px}
+h1 em{font-style:italic;background:linear-gradient(120deg,#ffe29a,#ff9d5c 55%,#ff5d73);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17.5px;line-height:1.65;color:#b9c9ea;max-width:560px}
+.lead b{color:#fff}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.countdowns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.count{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:12px 16px;min-width:128px}
+.count span{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#93a7cf;font-weight:700}
+.count strong{font-size:19px;color:#fff;font-variant-numeric:tabular-nums}
+.count strong i{font-style:normal;color:var(--gold)}
+.personalize{margin-top:24px;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.personalize h3{font-size:15px;margin-bottom:4px}
+.personalize p{font-size:13px;color:#9db1d8;margin-bottom:12px}
+.pers-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.pers-grid label{font-size:11.5px;font-weight:700;color:#9db1d8;display:block;margin-bottom:6px;letter-spacing:.05em;text-transform:uppercase}
+.pers-grid input{width:100%;background:rgba(4,10,28,.55);border:1px solid var(--border);border-radius:12px;color:#fff;padding:11px 12px;font:inherit;font-size:14.5px}
+.pers-grid input::placeholder{color:#5f719c}
+.pers-grid input:focus{border-color:var(--gold);outline:none}
+
+/* ===== Переворачивающаяся открытка ===== */
+.card-scene{perspective:1600px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.postcard{width:min(430px,100%);height:592px;position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.4,.1,.2,1);cursor:pointer}
+.postcard.opened{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:var(--shadow)}
+.card-front{background:
+  radial-gradient(300px 200px at 50% 0%,rgba(255,215,106,.35),transparent 70%),
+  linear-gradient(165deg,#14532d 0%,#0b3d26 45%,#072a1c 100%);
+  border:2px solid rgba(255,215,106,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:34px 30px;text-align:center}
+.card-front::after{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(255,215,106,.55);border-radius:18px;pointer-events:none}
+.wreath{position:relative;width:190px;height:190px;border-radius:50%;border:20px solid #1e7a4c;
+  box-shadow:inset 0 0 0 4px #2da360,0 14px 30px rgba(0,0,0,.4);display:grid;place-items:center;animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+.wreath .berry{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7.5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff9aa8,var(--red) 65%);box-shadow:0 2px 6px rgba(0,0,0,.4);
+  transform:rotate(var(--a)) translateY(-88px)}
+.wreath .wstar{font-size:52px;color:var(--gold);text-shadow:0 0 22px rgba(255,215,106,.9);animation:glow 1.8s ease-in-out infinite alternate}
+.card-front h2{font-family:"Cormorant Garamond",serif;font-size:36px;line-height:1.12;color:var(--cream)}
+.card-front .school{color:var(--gold);font-weight:800;letter-spacing:.06em;font-size:14px;text-transform:uppercase}
+.card-front .hint{font-size:13px;color:#a7d8bb;background:rgba(0,0,0,.25);padding:8px 16px;border-radius:999px}
+.card-back{transform:rotateY(180deg);background:
+  radial-gradient(400px 220px at 50% -10%,#ffeec2,transparent 70%),
+  linear-gradient(170deg,var(--paper),#fdeed3);
+  color:var(--ink);border:2px solid #e8cf9a;padding:38px 36px;display:flex;flex-direction:column}
+.card-back::after{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(180,140,60,.5);border-radius:18px;pointer-events:none}
+.card-back .dear{font-family:"Cormorant Garamond",serif;font-size:29px;font-weight:700;color:#9c1f36;margin-bottom:10px}
+.card-back p{font-size:15px;line-height:1.6;color:#3d4a68;margin-bottom:9px}
+.card-back p b{color:#9c1f36}
+.card-sign{margin-top:auto;font-family:"Cormorant Garamond",serif;font-size:21px;font-style:italic;color:#7a5b14}
+.card-sign b{color:#9c1f36;font-style:normal}
+.card-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.marquee{margin:26px 0 8px;border-block:1px solid var(--border);padding:13px 0;overflow:hidden;
+  background:rgba(255,255,255,.04);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:44px;white-space:nowrap;width:max-content;animation:marquee 26s linear infinite;font-family:"Cormorant Garamond",serif;font-size:21px;font-style:italic;color:#cdd9f4}
+.marquee-track span b{color:var(--gold);font-style:normal}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ===== Секции ===== */
+section{padding:44px 0 10px}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 30px}
+.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px}
+.sec-head h2{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,4.4vw,48px);font-weight:700;margin:8px 0 10px}
+.sec-head p{color:#a9bcdf;line-height:1.6;font-size:16px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.panel{background:rgba(11,26,58,.66);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+/* ===== Ёлка ===== */
+.tree-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:stretch}
+.tree-stage-wrap{padding:26px 26px 18px;position:relative;overflow:hidden;
+  background:radial-gradient(420px 320px at 50% 18%,rgba(255,215,106,.16),transparent 70%),linear-gradient(180deg,rgba(16,42,92,.85),rgba(7,20,48,.9))}
+.tree-stage{position:relative;width:min(420px,100%);margin:0 auto;cursor:crosshair;touch-action:manipulation}
+.tree-stage svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+#treeStar{transform-origin:200px 42px;transition:.4s}
+#treeStar.lit{filter:drop-shadow(0 0 14px #ffd76a);animation:starPulse 1.4s ease-in-out infinite alternate}
+@keyframes starPulse{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.14) rotate(4deg)}}
+.t-light{animation:glow 1.5s ease-in-out infinite alternate}
+.tree-floor{height:14px;width:72%;margin:-6px auto 0;border-radius:50%;background:radial-gradient(closest-side,#fff,#dbeafe 70%,transparent);opacity:.9}
+.orn{position:absolute;z-index:3;transform:translate(-50%,-50%);pointer-events:none;animation:ornPop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes ornPop{from{scale:0}to{scale:1}}
+.orn.ball{border-radius:50%;box-shadow:inset -4px -6px 8px rgba(0,0,0,.35),inset 3px 4px 6px rgba(255,255,255,.45),0 4px 8px rgba(0,0,0,.35)}
+.orn.ball::after{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:7px;height:6px;background:#c9a24b;border-radius:2px}
+.orn.glyph{display:grid;place-items:center;text-shadow:0 3px 8px rgba(0,0,0,.5)}
+.orn-count{position:absolute;top:16px;left:18px;background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.orn-count b{color:var(--gold)}
+.side-panel{padding:26px;display:flex;flex-direction:column;gap:18px}
+.side-panel h3{font-family:"Cormorant Garamond",serif;font-size:27px}
+.side-panel .desc{color:#a9bcdf;font-size:14.5px;line-height:1.6}
+.palette{display:flex;gap:11px;flex-wrap:wrap}
+.swatch{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:21px;color:#fff;transition:.18s;box-shadow:inset -5px -7px 10px rgba(0,0,0,.3),inset 4px 5px 8px rgba(255,255,255,.35),0 6px 12px rgba(0,0,0,.3)}
+.swatch:hover{transform:scale(1.12) translateY(-2px)}
+.swatch.selected{border-color:#fff;transform:scale(1.16);box-shadow:0 0 0 3px var(--gold),0 8px 16px rgba(0,0,0,.35)}
+.swatch.glass{background:rgba(255,255,255,.16);backdrop-filter:blur(2px)}
+.control-row{display:flex;gap:10px;flex-wrap:wrap}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:16px;padding:13px 16px;font-weight:700;font-size:14.5px}
+.switch{width:54px;height:30px;border-radius:999px;border:none;background:#33477a;position:relative;transition:.25s;flex:none}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.25s}
+.switch.on{background:var(--gold2)}
+.switch.on::after{left:28px}
+input[type=range]{width:100%;accent-color:var(--gold2);height:28px}
+.range-labels{display:flex;justify-content:space-between;font-size:12px;color:#93a7cf;font-weight:700;margin-top:-2px}
+
+/* ===== Игра ===== */
+.game-panel{overflow:hidden}
+.game-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border)}
+.scoreboard{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:14px;padding:8px 16px;text-align:center;min-width:92px}
+.stat span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#93a7cf;font-weight:800}
+.stat strong{font-size:21px;color:#fff;font-variant-numeric:tabular-nums}
+.stat strong.gold{color:var(--gold)}
+.timerbar{height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.timerbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));transition:width .2s linear}
+.arena{position:relative;height:400px;overflow:hidden;cursor:pointer;touch-action:none;
+  background:radial-gradient(500px 240px at 50% 0%,rgba(147,183,255,.28),transparent 70%),linear-gradient(180deg,#0d2657,#122f66 72%,#274b8f)}
+.arena .moon{position:absolute;top:22px;right:34px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fff8dd,#f3d98b);box-shadow:0 0 34px rgba(255,225,150,.65)}
+.arena-ground{position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(180deg,#ffffff,#c9dcfb);border-radius:50% 50% 0 0/26px 26px 0 0}
+.basket{position:absolute;bottom:16px;width:104px;height:58px;transform:translateX(-50%);z-index:5;
+  background:linear-gradient(180deg,#b4532a,#8a3b1d);clip-path:polygon(2% 0,98% 0,86% 100%,14% 100%);
+  box-shadow:inset 0 -10px 14px rgba(0,0,0,.3);display:grid;place-items:center;color:#ffe1b3;font-size:24px}
+.basket::before{content:"";position:absolute;top:-3px;left:0;right:0;height:10px;border-radius:6px;background:#6e2c13}
+.fall-item{position:absolute;top:0;z-index:4;font-size:36px;line-height:1;will-change:transform;user-select:none;text-shadow:0 6px 14px rgba(0,0,0,.4);cursor:pointer}
+.fall-item.bonus{filter:drop-shadow(0 0 12px rgba(255,200,60,.95))}
+.fall-item.bad{color:#39445e;font-size:30px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.arena-msg{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;background:rgba(5,12,30,.45)}
+.arena-msg.hide{display:none}
+.arena-msg h3{font-family:"Cormorant Garamond",serif;font-size:38px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+.arena-msg p{color:#d6e2fb;max-width:440px;line-height:1.6;font-size:15px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;padding:14px 24px;font-size:13.5px;color:#a9bcdf;border-top:1px solid var(--border);background:rgba(0,0,0,.18)}
+.legend b{color:#fff}
+.legend .li{font-size:18px;vertical-align:-3px}
+
+/* ===== Подарки-сюрпризы ===== */
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gift-card{padding:28px 20px 22px;text-align:center;position:relative}
+.gift-box{position:relative;width:118px;height:104px;margin:6px auto 16px;cursor:pointer;transition:.25s}
+.gift-box:hover{transform:translateY(-5px) rotate(-1.5deg)}
+.gift-body{position:absolute;left:8px;right:8px;bottom:0;height:76px;border-radius:8px;
+  background:repeating-linear-gradient(90deg,var(--g1) 0 22px,var(--g2) 22px 44px);box-shadow:inset -10px -12px 18px rgba(0,0,0,.25),0 12px 20px rgba(0,0,0,.35)}
+.gift-body::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:16px;transform:translateX(-50%);background:rgba(255,215,106,.9)}
+.gift-lid{position:absolute;left:0;right:0;bottom:74px;height:30px;border-radius:9px;background:linear-gradient(180deg,var(--g2),var(--g1));box-shadow:inset -8px -8px 14px rgba(0,0,0,.22);transition:.55s cubic-bezier(.3,1.4,.4,1);z-index:2}
+.gift-lid::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:16px;transform:translateX(-50%);background:rgba(255,215,106,.95)}
+.gift-bow{position:absolute;top:-17px;left:50%;transform:translateX(-50%);z-index:3;font-size:29px;color:var(--gold);text-shadow:0 3px 8px rgba(0,0,0,.4);transition:.55s}
+.gift-box.opened .gift-lid{transform:translate(52px,-46px) rotate(38deg);opacity:.95}
+.gift-box.opened .gift-bow{transform:translate(44px,-52px) rotate(60deg)}
+.gift-box.opened{cursor:default}
+.gift-card h3{font-size:17px;margin-bottom:7px}
+.gift-card p{font-size:14px;color:#a9bcdf;line-height:1.6;min-height:44px}
+.gift-card p.prize{color:var(--gold);font-weight:800}
+
+/* ===== Письмо и пожелания ===== */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.form-panel,.wish-panel{padding:28px}
+.form-panel h3,.wish-panel h3{font-family:"Cormorant Garamond",serif;font-size:30px;margin-bottom:6px}
+.sub{color:#a9bcdf;font-size:14.5px;line-height:1.6;margin-bottom:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#93a7cf;margin-bottom:7px}
+.field input,.field textarea{width:100%;background:rgba(4,10,28,.55);border:1px solid var(--border);border-radius:14px;color:#fff;padding:13px 15px;font:inherit;font-size:15px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--gold);outline:none}
+.letter-list{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.letter-chip{background:rgba(255,215,106,.1);border:1px dashed rgba(255,215,106,.5);border-radius:13px;padding:10px 14px;font-size:14px;color:#ffe9b0;animation:ornPop .4s}
+.letter-chip b{color:#fff}
+.flying-letter{position:fixed;z-index:95;font-size:42px;pointer-events:none;transition:all 1.15s cubic-bezier(.3,-0.1,.3,1)}
+.wish-box{min-height:150px;display:flex;flex-direction:column;justify-content:center;background:
+  radial-gradient(300px 130px at 50% 0%,rgba(255,215,106,.18),transparent 70%),rgba(255,255,255,.05);
+  border:1px solid var(--border);border-radius:18px;padding:22px;text-align:center;margin-bottom:16px}
+.wish-text{font-family:"Cormorant Garamond",serif;font-size:25px;font-style:italic;line-height:1.45;color:var(--cream);min-height:72px;display:flex;align-items:center;justify-content:center}
+.wish-actions{display:flex;gap:10px;flex-wrap:wrap}
+.santa-reply{display:none;margin-top:16px;background:linear-gradient(150deg,#fffaf0,#fdeed3);color:var(--ink);border-radius:16px;padding:18px 20px;font-size:14.5px;line-height:1.65;border:2px solid #e8cf9a;animation:ornPop .45s}
+.santa-reply.show{display:block}
+.santa-reply b{color:#9c1f36}
+footer{margin-top:56px;border-top:1px solid var(--border);background:rgba(4,10,28,.5);position:relative;z-index:2}
+.foot{padding:34px 0 30px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.foot .school-big{font-family:"Cormorant Garamond",serif;font-size:29px;font-weight:700}
+.foot small{color:#93a7cf;display:block;margin-top:4px;font-size:13px;line-height:1.6}
+.sparkle{position:fixed;z-index:80;pointer-events:none;color:var(--gold);font-size:15px;animation:sparkleFly .85s ease-out forwards;text-shadow:0 0 8px rgba(255,215,106,.9)}
+@keyframes sparkleFly{to{transform:translateY(-34px) rotate(120deg) scale(.2);opacity:0}}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .tree-layout,.two-col{grid-template-columns:1fr}
+  .nav-links a.hide-m{display:none}
+  .gifts{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .pers-grid{grid-template-columns:1fr}
+  .postcard{height:640px}
+  .arena{height:340px}
+  .nav-links a{display:none}
+  .count{min-width:calc(50% - 6px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+/* ===== Улучшайзер красоты v2: сияние, игрушки, блики ===== */
+body::before{content:"";position:fixed;inset:-22% -10%;z-index:0;pointer-events:none;filter:blur(28px);opacity:.55;
+  background:
+    radial-gradient(46% 34% at 18% 8%, rgba(64,224,160,.34), transparent 70%),
+    radial-gradient(42% 30% at 82% 22%, rgba(138,110,255,.32), transparent 70%),
+    radial-gradient(50% 36% at 55% -4%, rgba(80,170,255,.30), transparent 70%);
+  animation:aurora 16s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:translate3d(-2%,-1%,0) rotate(-1.2deg) scale(1)}to{transform:translate3d(3%,2%,0) rotate(1.4deg) scale(1.08)}}
+.bokeh{position:fixed;border-radius:50%;pointer-events:none;z-index:1;filter:blur(2px);opacity:.5;animation:bokehFloat 11s ease-in-out infinite alternate}
+.bokeh.b1{width:130px;height:130px;left:-30px;top:34%;background:radial-gradient(circle,rgba(255,215,106,.5),transparent 68%)}
+.bokeh.b2{width:90px;height:90px;right:4%;top:22%;background:radial-gradient(circle,rgba(255,120,150,.45),transparent 68%);animation-delay:-4s}
+.bokeh.b3{width:170px;height:170px;left:38%;top:64%;background:radial-gradient(circle,rgba(110,180,255,.35),transparent 68%);animation-delay:-8s}
+@keyframes bokehFloat{from{transform:translateY(-16px)}to{transform:translateY(22px)}}
+.shooting-star{position:fixed;z-index:1;width:130px;height:2px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#fff);transform:rotate(-32deg);opacity:0}
+h1 em{background-size:220% 100%;animation:shineText 5s ease-in-out infinite alternate}
+@keyframes shineText{from{background-position:0% 50%}to{background-position:100% 50%}}
+.sec-head h2::after{content:"✦ ✦ ✦";display:block;font-size:14px;letter-spacing:.65em;color:var(--gold);margin-top:8px;text-indent:.65em}
+.panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(0,0,0,.18),var(--shadow)}
+.btn-gold{position:relative;overflow:hidden}
+.btn-gold::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:btnShine 3.4s ease-in-out infinite}
+@keyframes btnShine{0%,55%{left:-70%}90%,100%{left:130%}}
+.gift-card{transition:transform .3s ease,border-color .3s ease}
+.gift-card:hover{transform:translateY(-6px);border-color:rgba(255,215,106,.55)}
+.hero{position:relative}
+.hang{position:absolute;top:-6px;z-index:6;display:flex;flex-direction:column;align-items:center;pointer-events:none;transform-origin:top center;animation:swing 4.6s ease-in-out infinite alternate}
+.hang::before{content:"";width:2px;height:var(--len,90px);background:repeating-linear-gradient(180deg,rgba(255,255,255,.75) 0 5px,transparent 5px 9px)}
+.hang .ballo{width:var(--size,34px);height:var(--size,34px);border-radius:50%;margin-top:-3px;box-shadow:inset -7px -9px 12px rgba(0,0,0,.35),inset 5px 6px 9px rgba(255,255,255,.5),0 10px 18px rgba(0,0,0,.4)}
+.hang.red{left:1.5%;--len:14px;--size:34px}.hang.red .ballo{background:radial-gradient(circle at 34% 28%,#ff9aa8,#e63950 62%,#a3162f)}
+.hang.gold{right:2%;--len:64px;--size:28px;animation-delay:-1.6s}.hang.gold .ballo{background:radial-gradient(circle at 34% 28%,#ffe9a8,#ffb52e 62%,#b97a08)}
+.hang.blue{right:7%;--len:118px;--size:30px;animation-delay:-3s}.hang.blue .ballo{background:radial-gradient(circle at 34% 28%,#a9d4ff,#3a86ff 62%,#1d4fa3)}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.card-scene{position:relative}
+.tilt{transform-style:preserve-3d;transition:transform .35s ease-out;will-change:transform;width:min(430px,100%)}
+.card-flake{position:absolute;z-index:5;color:#dff1ff;font-size:20px;pointer-events:none;text-shadow:0 0 12px rgba(160,210,255,.8);animation:flakeFloat 5s ease-in-out infinite alternate}
+.card-flake.f1{left:-14px;top:8%}.card-flake.f2{right:-10px;top:20%;font-size:15px;animation-delay:-1.8s}
+.card-flake.f3{left:-6px;top:52%;font-size:15px;animation-delay:-3.2s}.card-flake.f4{right:-16px;top:66%;animation-delay:-.9s}
+@keyframes flakeFloat{from{transform:translateY(-12px) rotate(-14deg)}to{transform:translateY(16px) rotate(18deg)}}
+.card-front::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(300px 300px at var(--mx,50%) var(--my,30%),rgba(255,240,190,.28),transparent 65%)}
+.wreath-bow{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);width:64px;height:34px;z-index:3}
+.wreath-bow i{position:absolute;top:4px;width:30px;height:24px;background:linear-gradient(145deg,#ff758c,#d61f42);border-radius:60% 40% 55% 45%}
+.wreath-bow i:first-child{left:0;transform:rotate(-28deg)}
+.wreath-bow i:nth-child(2){right:0;transform:rotate(28deg)}
+.wreath-bow b{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:#ff9d5c;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.tree-stage-wrap::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(420px 340px at 50% 30%,rgba(255,200,80,.20),transparent 68%)}
+.tree-stage{z-index:1}
+.tree-gifts{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:2;pointer-events:none}
+.mini-gift{position:relative;width:38px;height:32px;border-radius:5px;box-shadow:inset -6px -8px 10px rgba(0,0,0,.3),0 8px 14px rgba(0,0,0,.4)}
+.mini-gift::before{content:"";position:absolute;left:-4px;right:-4px;top:-9px;height:11px;border-radius:4px;background:inherit;filter:brightness(1.25)}
+.mini-gift::after{content:"";position:absolute;top:-9px;bottom:0;left:50%;width:8px;transform:translateX(-50%);background:rgba(255,215,106,.92)}
+.mini-gift.g1{background:#e63950;transform:rotate(-5deg)}
+.mini-gift.g2{background:#2ec98f;width:46px;height:38px;transform:translateY(3px)}
+.mini-gift.g3{background:#3a86ff;transform:rotate(5deg)}
+.arena-pines{position:absolute;left:0;right:0;bottom:34px;width:100%;height:132px;z-index:1;pointer-events:none}
+footer::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#e63950,#ffb52e,#2ec98f,#3a86ff,#b18cff,#e63950)}
+.foot-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn-vk{background:linear-gradient(145deg,#4a8bd8,#2b6cb8);color:#fff;box-shadow:0 10px 24px rgba(43,108,184,.45);text-decoration:none}
+.btn-vk:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(43,108,184,.55)}
+.foot a.school-vk{color:var(--gold);font-weight:700;text-decoration:none;border-bottom:1px dashed rgba(255,215,106,.6)}
+.foot a.school-vk:hover{color:#ffe9a8}
+@media (max-width:760px){.hang{display:none}.card-flake{display:none}}
+@media print{
+  header,.garland,.hero-cta,.personalize,.card-controls,.marquee,section,#snowCanvas,#confettiCanvas,.side-panel .control-row{display:none!important}
+  body{background:#fff}
+  .postcard{transform:none!important;box-shadow:none}
+  .card-back{position:relative;transform:none;backface-visibility:visible}
+  .card-front{display:none}
+}
+
+</style>
+</head>
+<body>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<div class="stars" aria-hidden="true"></div>
+<span class="bokeh b1" aria-hidden="true"></span>
+<span class="bokeh b2" aria-hidden="true"></span>
+<span class="bokeh b3" aria-hidden="true"></span>
+
+<div class="garland" aria-hidden="true" id="garland"></div>
+
+<header>
+  <div class="wrap">
+    <nav class="nav" aria-label="Главная навигация">
+      <a class="logo" href="#top">
+        <span class="logo-star" aria-hidden="true">★</span>
+        <span>Школа №36 · Липецк<small>Новогодний марафон · Задание №2</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#card">Открытка</a>
+        <a href="#tree" class="hide-m">Ёлка</a>
+        <a href="#game" class="hide-m">Мини-игра</a>
+        <a href="#letter">Письмо Деду Морозу</a>
+        <button class="btn btn-red btn-sm" id="fireworksBtn" type="button">✦ Салют!</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <!-- ===== ГЛАВНЫЙ ЭКРАН ===== -->
+  <div class="hero">
+    <span class="hang red" aria-hidden="true"><span class="ballo"></span></span>
+    <span class="hang gold" aria-hidden="true"><span class="ballo"></span></span>
+    <span class="hang blue" aria-hidden="true"><span class="ballo"></span></span>
+    <div>
+      <span class="badge"><span class="dot"></span> Новогодний марафон · Задание №2</span>
+      <h1>Интерактивная<br><em>новогодняя</em> открытка</h1>
+      <p class="lead">Это не картинка, а настоящая цифровая сказка от <b>школы №36 (г. Липецк)</b>! Откройте открытку, нарядите ёлку, сыграйте в мини-игру, загляните в подарки-сюрпризы и отправьте письмо Деду Морозу — всё работает прямо на этой странице.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#card">✉ Открыть открытку</a>
+        <a class="btn btn-ghost" href="#game">🎮 Играть в мини-игру</a>
+        <button class="btn btn-ghost" id="musicBtn" type="button" aria-pressed="false">♪ Включить музыку</button>
+      </div>
+      <div class="countdowns" aria-label="Обратный отсчёт">
+        <div class="count"><span>До Нового года</span><strong id="cdNewYear">—</strong></div>
+        <div class="count"><span>Работы — до 18 декабря</span><strong id="cdDeadline">—</strong></div>
+      </div>
+      <form class="personalize" id="personalizeForm">
+        <h3>✍ Персонализируйте открытку</h3>
+        <p>Напишите имя — и открытка сразу станет личной. Она обновится на обороте карточки справа.</p>
+        <div class="pers-grid">
+          <div><label for="toName">Кому открытка</label><input id="toName" type="text" value="Дорогой друг" maxlength="32" autocomplete="off"></div>
+          <div><label for="toClass">Класс</label><input id="toClass" type="text" value="3 «А»" maxlength="10" autocomplete="off"></div>
+          <div><label for="fromName">От кого</label><input id="fromName" type="text" value="ученики школы №36" maxlength="32" autocomplete="off"></div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Переворачивающаяся открытка -->
+    <div class="card-scene" id="card">
+      <span class="card-flake f1" aria-hidden="true">❄</span>
+      <span class="card-flake f2" aria-hidden="true">❄</span>
+      <span class="card-flake f3" aria-hidden="true">❄</span>
+      <span class="card-flake f4" aria-hidden="true">❄</span>
+      <div class="tilt" id="cardTilt">
+      <div class="postcard" id="postcard" role="button" tabindex="0" aria-label="Новогодняя открытка. Нажмите, чтобы перевернуть" title="Нажмите, чтобы перевернуть открытку">
+        <div class="card-face card-front">
+          <div class="wreath" aria-hidden="true">
+            <span class="berry" style="--a:0deg"></span><span class="berry" style="--a:45deg"></span><span class="berry" style="--a:90deg"></span><span class="berry" style="--a:135deg"></span>
+            <span class="berry" style="--a:180deg"></span><span class="berry" style="--a:225deg"></span><span class="berry" style="--a:270deg"></span><span class="berry" style="--a:315deg"></span>
+            <span class="wstar">★</span>
+            <span class="wreath-bow" aria-hidden="true"><i></i><i></i><b></b></span>
+          </div>
+          <div class="school">Школа №36 · Липецк</div>
+          <h2>С Новым<br>годом!</h2>
+          <span class="hint">Нажмите на открытку, чтобы открыть её ↻</span>
+        </div>
+        <div class="card-face card-back">
+          <div class="dear"><span id="cardTo">Дорогой друг</span><span id="cardClass">, 3 «А»!</span></div>
+          <p>Поздравляем вас с наступающим Новым годом от всей <b>школы №36 города Липецка</b>!</p>
+          <p>Пусть этот год будет добрым и светлым: пусть сбываются мечты, рядом будут верные друзья, а каждый день приносит что-то хорошее и удивительное.</p>
+          <p>Мы подготовили целую интерактивную сказку: полистайте страницу вниз — там <b>живая ёлка</b>, мини-игра «Поймай подарок», волшебные коробки с сюрпризами и почта для самого Деда Мороза.</p>
+          <p>Загадайте желание, нажав на звезду на ёлке… и оно обязательно сбудется! ✨</p>
+          <div class="card-sign">С любовью, <b id="cardFrom">ученики школы №36</b><br>г. Липецк · Новогодний марафон, 2026</div>
+        </div>
+      </div>
+      </div>
+      <div class="card-controls">
+        <button class="btn btn-gold btn-sm" id="flipBtn" type="button">↻ Перевернуть открытку</button>
+        <button class="btn btn-ghost btn-sm" id="printBtn" type="button">🖨 Распечатать</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>С Новым годом! ✦ <b>Школа №36 · Липецк</b> ✦ Новогодний марафон ✦ Задание №2 ✦ Загадывайте желания ✦ Ловите подарки ✦</span>
+      <span>С Новым годом! ✦ <b>Школа №36 · Липецк</b> ✦ Новогодний марафон ✦ Задание №2 ✦ Загадывайте желания ✦ Ловите подарки ✦</span>
+    </div>
+  </div>
+
+  <!-- ===== ЁЛКА ===== -->
+  <section id="tree">
+    <div class="sec-head reveal">
+      <div class="eyebrow">★ Интерактив №1</div>
+      <h2>Нарядите ёлку сами!</h2>
+      <p>Выберите игрушку в палитре и кликайте прямо по ёлке — шарики, звёздочки и снежинки появятся в точках нажатия. Или доверьтесь волшебной кнопке случайного украшения.</p>
+    </div>
+    <div class="tree-layout">
+      <div class="panel tree-stage-wrap reveal">
+        <div class="tree-stage" id="treeStage" title="Кликните, чтобы повесить игрушку">
+          <span class="orn-count">Игрушек на ёлке: <b id="ornCount">0</b></span>
+          <svg viewBox="0 0 400 520" role="img" aria-label="Новогодняя ёлка">
+            <defs>
+              <linearGradient id="pine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2ea866"/><stop offset="1" stop-color="#0f6b3e"/>
+              </linearGradient>
+            </defs>
+            <rect x="182" y="452" width="36" height="48" rx="6" fill="#7a4a21"/>
+            <path d="M200 64 L264 162 H136 Z" fill="url(#pine)"/>
+            <path d="M200 142 L292 262 H108 Z" fill="url(#pine)"/>
+            <path d="M200 232 L322 376 H78 Z" fill="url(#pine)"/>
+            <path d="M200 322 L348 468 H52 Z" fill="url(#pine)"/>
+            <g fill="#eef7ff" opacity=".8">
+              <ellipse cx="152" cy="164" rx="19" ry="3.6"/><ellipse cx="182" cy="167" rx="19" ry="3.6"/><ellipse cx="212" cy="167" rx="19" ry="3.6"/><ellipse cx="242" cy="164" rx="19" ry="3.6"/>
+              <ellipse cx="128" cy="264" rx="20" ry="4"/><ellipse cx="160" cy="268" rx="20" ry="4"/><ellipse cx="192" cy="270" rx="20" ry="4"/><ellipse cx="224" cy="268" rx="20" ry="4"/><ellipse cx="256" cy="264" rx="20" ry="4"/>
+              <ellipse cx="108" cy="378" rx="21" ry="4.4"/><ellipse cx="142" cy="382" rx="21" ry="4.4"/><ellipse cx="176" cy="384" rx="21" ry="4.4"/><ellipse cx="210" cy="384" rx="21" ry="4.4"/><ellipse cx="244" cy="382" rx="21" ry="4.4"/><ellipse cx="278" cy="378" rx="21" ry="4.4"/>
+              <ellipse cx="82" cy="468" rx="22" ry="4.6"/><ellipse cx="120" cy="472" rx="22" ry="4.6"/><ellipse cx="158" cy="474" rx="22" ry="4.6"/><ellipse cx="232" cy="474" rx="22" ry="4.6"/><ellipse cx="270" cy="472" rx="22" ry="4.6"/><ellipse cx="308" cy="468" rx="22" ry="4.6"/>
+            </g>
+            <path d="M158 486 Q200 470 242 486 L248 500 Q200 514 152 500 Z" fill="#eaf3ff" opacity=".9"/>
+            <g id="treeStar">
+              <polygon points="200,14 208,34 229,34 212,47 218,68 200,55 182,68 188,47 171,34 192,34" fill="#ffd76a" stroke="#e09c1f" stroke-width="2"/>
+            </g>
+            <path d="M150 150 Q200 178 252 148" fill="none" stroke="#ffd76a" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" opacity=".85"/>
+            <path d="M122 244 Q200 282 280 240" fill="none" stroke="#ff8fa3" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" opacity=".85"/>
+            <path d="M100 344 Q200 390 302 338" fill="none" stroke="#8ecbff" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" opacity=".85"/>
+            <g fill="#ffd76a">
+              <circle class="t-light" cx="172" cy="158" r="5" style="animation-delay:0s"/>
+              <circle class="t-light" cx="205" cy="170" r="5" fill="#ff8fa3" style="animation-delay:.4s"/>
+              <circle class="t-light" cx="235" cy="156" r="5" fill="#8ecbff" style="animation-delay:.8s"/>
+              <circle class="t-light" cx="155" cy="256" r="5" fill="#8ecbff" style="animation-delay:.2s"/>
+              <circle class="t-light" cx="200" cy="270" r="5" style="animation-delay:.6s"/>
+              <circle class="t-light" cx="248" cy="252" r="5" fill="#ffb0c0" style="animation-delay:1s"/>
+              <circle class="t-light" cx="135" cy="360" r="5" fill="#ffb0c0" style="animation-delay:.3s"/>
+              <circle class="t-light" cx="200" cy="378" r="5" fill="#8ecbff" style="animation-delay:.7s"/>
+              <circle class="t-light" cx="268" cy="354" r="5" style="animation-delay:1.1s"/>
+            </g>
+          </svg>
+        </div>
+        <div class="tree-floor" aria-hidden="true"></div>
+        <div class="tree-gifts" aria-hidden="true">
+          <span class="mini-gift g1"></span><span class="mini-gift g2"></span><span class="mini-gift g3"></span>
+        </div>
+      </div>
+      <aside class="panel side-panel reveal">
+        <h3>Мастерская игрушек</h3>
+        <p class="desc">1. Выберите украшение ниже.<br>2. Кликните по веткам ёлки слева.<br>3. Не забудьте зажечь звезду на макушке!</p>
+        <div>
+          <p class="desc" style="margin-bottom:10px;font-weight:800;color:#fff">Палитра украшений</p>
+          <div class="palette" id="palette" role="group" aria-label="Выбор украшения">
+            <button class="swatch selected" type="button" data-kind="ball" data-color="#e63950" style="background:#e63950" aria-label="Красный шар"></button>
+            <button class="swatch" type="button" data-kind="ball" data-color="#ffb52e" style="background:#ffb52e" aria-label="Золотой шар"></button>
+            <button class="swatch" type="button" data-kind="ball" data-color="#3a86ff" style="background:#3a86ff" aria-label="Синий шар"></button>
+            <button class="swatch" type="button" data-kind="ball" data-color="#2ec98f" style="background:#2ec98f" aria-label="Зелёный шар"></button>
+            <button class="swatch" type="button" data-kind="ball" data-color="#ff8fab" style="background:#ff8fab" aria-label="Розовый шар"></button>
+            <button class="swatch glass" type="button" data-kind="glyph" data-glyph="★" aria-label="Звёздочка" style="color:#ffd76a">★</button>
+            <button class="swatch glass" type="button" data-kind="glyph" data-glyph="❄" aria-label="Снежинка" style="color:#bfe3ff">❄</button>
+            <button class="swatch glass" type="button" data-kind="glyph" data-glyph="♥" aria-label="Сердечко" style="color:#ff8fa3">♥</button>
+          </div>
+        </div>
+        <div class="switch-row"><span>✨ Зажечь звезду на макушке</span><button class="switch" id="starSwitch" type="button" role="switch" aria-checked="false" aria-label="Включить звезду на ёлке"></button></div>
+        <div>
+          <span class="desc" style="font-weight:800;color:#fff;display:block;margin-bottom:6px">🌨 Сила снегопада на странице</span>
+          <input type="range" id="snowRange" min="0" max="2" step="1" value="1" aria-label="Сила снегопада">
+          <div class="range-labels"><span>Лёгкий снег</span><span>Снегопад</span><span>Метель!</span></div>
+        </div>
+        <div class="control-row">
+          <button class="btn btn-gold btn-sm" id="randomDecorateBtn" type="button">🎲 Украсить случайно</button>
+          <button class="btn btn-ghost btn-sm" id="clearOrnBtn" type="button">Сбросить игрушки</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== ИГРА ===== -->
+  <section id="game">
+    <div class="sec-head reveal">
+      <div class="eyebrow">★ Интерактив №2 · Мини-игра</div>
+      <h2>«Поймай подарок»</h2>
+      <p>Двигайте мешок мышью, пальцем или стрелками ← →. Ловите снежинки (+1), подарки (+3) и золотые звёзды (+5). Осторожно: угольки отнимают 2 очка! У вас 30 секунд.</p>
+    </div>
+    <div class="panel game-panel reveal">
+      <div class="game-top">
+        <div class="scoreboard">
+          <div class="stat"><span>Очки</span><strong class="gold" id="scoreVal">0</strong></div>
+          <div class="stat"><span>Время</span><strong id="timeVal">30</strong></div>
+          <div class="stat"><span>Рекорд</span><strong id="bestVal">0</strong></div>
+        </div>
+        <button class="btn btn-red" id="gameStartBtn" type="button">▶ Начать игру</button>
+      </div>
+      <div class="timerbar"><i id="timerFill"></i></div>
+      <div class="arena" id="arena">
+        <div class="moon" aria-hidden="true"></div>
+        <svg class="arena-pines" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="#0e4a34">
+            <polygon points="60,18 102,112 18,112"/><polygon points="215,38 250,112 180,112"/>
+            <polygon points="385,8 435,112 335,112"/><polygon points="565,30 602,112 528,112"/>
+            <polygon points="735,14 782,112 688,112"/><polygon points="905,40 940,112 870,112"/>
+            <polygon points="1075,22 1118,112 1032,112"/>
+          </g>
+          <g fill="#082e21" opacity=".85">
+            <polygon points="140,58 168,112 112,112"/><polygon points="475,52 505,112 445,112"/>
+            <polygon points="820,56 848,112 792,112"/><polygon points="1160,60 1184,112 1136,112"/>
+          </g>
+        </svg>
+        <div class="arena-ground" aria-hidden="true"></div>
+        <div class="basket" id="basket" aria-hidden="true">🎁</div>
+        <div class="arena-msg" id="arenaMsg">
+          <h3 id="arenaMsgTitle">Готовы ловить подарки?</h3>
+          <p id="arenaMsgText">Нажмите «Начать игру» — и с неба посыплются снежинки, подарки и звёзды. Мешок можно вести мышкой, пальцем или клавишами со стрелками.</p>
+        </div>
+      </div>
+      <div class="legend">
+        <span><span class="li">❄</span> <b>+1</b> снежинка</span>
+        <span><span class="li">🎁</span> <b>+3</b> подарок</span>
+        <span><span class="li">⭐</span> <b>+5</b> золотая звезда</span>
+        <span><span class="li" style="color:#5a6a8f">●</span> <b>−2</b> уголёк — не ловите!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ПОДАРКИ-СЮРПРИЗЫ ===== -->
+  <section id="surprises">
+    <div class="sec-head reveal">
+      <div class="eyebrow">★ Интерактив №3</div>
+      <h2>Три волшебные коробки</h2>
+      <p>Каждая коробка хранит сюрприз школы №36. Нажмите на понравившуюся — внутри вас ждёт предсказание на Новый год!</p>
+    </div>
+    <div class="gifts reveal">
+      <div class="panel gift-card">
+        <div class="gift-box" data-prize="🎉 Вас ждёт яркий год, полный открытий, пятёрок и верных друзей!" style="--g1:#e63950;--g2:#ff7a8a" role="button" tabindex="0" aria-label="Коробка 1">
+          <span class="gift-bow">🎀</span><span class="gift-lid"></span><span class="gift-body"></span>
+        </div>
+        <h3>Коробка с бантиком</h3><p class="prize-text">Нажмите на коробку…</p>
+      </div>
+      <div class="panel gift-card">
+        <div class="gift-box" data-prize="🌟 В новом году сбудется то самое желание, которое вы загадаете под бой курантов!" style="--g1:#0f7a4c;--g2:#2ec98f" role="button" tabindex="0" aria-label="Коробка 2">
+          <span class="gift-bow">🎀</span><span class="gift-lid"></span><span class="gift-body"></span>
+        </div>
+        <h3>Зелёная коробка</h3><p class="prize-text">Нажмите на коробку…</p>
+      </div>
+      <div class="panel gift-card">
+        <div class="gift-box" data-prize="⛄ Снеговик из школы №36 обещает: в этом году будет много снега, санок и весёлых каникул!" style="--g1:#3a5bc9;--g2:#7aa2ff" role="button" tabindex="0" aria-label="Коробка 3">
+          <span class="gift-bow">🎀</span><span class="gift-lid"></span><span class="gift-body"></span>
+        </div>
+        <h3>Синяя коробка</h3><p class="prize-text">Нажмите на коробку…</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:16px"><button class="btn btn-ghost btn-sm" id="resetGiftsBtn" type="button">↺ Закрыть коробки и попробовать снова</button></div>
+  </section>
+
+  <!-- ===== ПИСЬМО + ПОЖЕЛАНИЯ ===== -->
+  <section id="letter">
+    <div class="sec-head reveal">
+      <div class="eyebrow">★ Интерактив №4</div>
+      <h2>Волшебная почта</h2>
+      <p>Напишите письмо Деду Морозу — оно улетит прямо в его мешок. А ещё можно вытянуть случайное новогоднее пожелание.</p>
+    </div>
+    <div class="two-col">
+      <form class="panel form-panel reveal" id="letterForm">
+        <h3>✉ Письмо Деду Морозу</h3>
+        <p class="sub">Введите своё имя и самое заветное желание — Дед Мороз ответит прямо на этой странице!</p>
+        <div class="field"><label for="letterName">Ваше имя</label><input id="letterName" type="text" placeholder="Например, Маша" maxlength="24" required></div>
+        <div class="field"><label for="letterWish">Моё желание</label><textarea id="letterWish" rows="3" placeholder="Например, хочу велосипед и много снега на каникулах!" maxlength="180" required></textarea></div>
+        <button class="btn btn-gold" type="submit" style="width:100%">Отправить письмо 🎅</button>
+        <div class="santa-reply" id="santaReply" role="status"></div>
+        <div class="letter-list" id="letterList" aria-live="polite"></div>
+      </form>
+      <div class="panel wish-panel reveal">
+        <h3>✨ Генератор пожеланий</h3>
+        <p class="sub">Нажмите кнопку — и волшебство подберёт для вас тёплое пожелание от школы №36.</p>
+        <div class="wish-box"><p class="wish-text" id="wishText">Здесь появится ваше новогоднее пожелание…</p></div>
+        <div class="wish-actions">
+          <button class="btn btn-red" id="wishBtn" type="button">🎁 Новое пожелание</button>
+          <button class="btn btn-ghost" id="copyWishBtn" type="button">⧉ Скопировать</button>
+        </div>
+        <p class="sub" id="copyStatus" style="margin:12px 0 0" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="school-big">Школа №36 · г. Липецк</div>
+      <small>Новогодний марафон · Задание №2 «Интерактивная новогодняя открытка»<br>Работы принимаются классным руководителям до 18 декабря включительно.<br>Мы ВКонтакте: <a class="school-vk" href="https://vk.ru/kcsh36_lipetsk" target="_blank" rel="noopener">vk.ru/kcsh36_lipetsk</a></small>
+    </div>
+    <div class="foot-links">
+      <a class="btn btn-vk btn-sm" href="https://vk.ru/kcsh36_lipetsk" target="_blank" rel="noopener">VK · Группа школы №36 ВКонтакте ↗</a>
+      <button class="btn btn-gold btn-sm" id="fireworksBtn2" type="button">✦ Ещё салюта!</button>
+    </div>
+  </div>
+</footer>
+<script>
+/* ============================================================
+   ИНТЕРАКТИВНАЯ ОТКРЫТКА · Школа №36 (Липецк)
+   Программирование: Canvas (снег и конфетти), DOM, Web Audio API,
+   requestAnimationFrame (мини-игра), localStorage (рекорд).
+   ============================================================ */
+"use strict";
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const rand = (a, b) => a + Math.random() * (b - a);
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Гирлянда из лампочек ---------- */
+(function buildGarland(){
+  const wrap = $("#garland");
+  const colors = ["#ffd76a","#ff5d73","#6ee7a0","#7ab8ff","#ff9d5c"];
+  const count = Math.min(34, Math.max(16, Math.floor(innerWidth / 42)));
+  for (let i = 0; i < count; i++){
+    const bulb = document.createElement("i");
+    bulb.style.setProperty("--c", colors[i % colors.length]);
+    bulb.style.animationDelay = (i * 0.13) + "s";
+    bulb.style.marginTop = (8 + Math.abs(Math.sin(i * 1.7)) * 10) + "px";
+    wrap.appendChild(bulb);
+  }
+})();
+
+/* ---------- Canvas: падающий снег с ветром от мыши ---------- */
+const snowCanvas = $("#snowCanvas");
+const snowCtx = snowCanvas.getContext("2d");
+let snowW = 0, snowH = 0, flakes = [], windX = 0, windTarget = 0, lastMouseX = null;
+const snowLevels = [70, 170, 320];
+let snowTarget = snowLevels[1];
+function sizeSnow(){
+  snowW = snowCanvas.width = innerWidth;
+  snowH = snowCanvas.height = innerHeight;
+}
+function makeFlake(randomY){
+  return {
+    x: rand(0, snowW), y: randomY ? rand(0, snowH) : rand(-20, -4),
+    r: rand(0.8, 3.2), speed: rand(0.5, 1.7),
+    drift: rand(0, Math.PI * 2), driftSpeed: rand(0.008, 0.025), alpha: rand(0.45, 1)
+  };
+}
+function stepSnow(){
+  windX += (windTarget - windX) * 0.04;
+  windTarget *= 0.97;
+  while (flakes.length < snowTarget) flakes.push(makeFlake(true));
+  if (flakes.length > snowTarget) flakes.length = snowTarget;
+  snowCtx.clearRect(0, 0, snowW, snowH);
+  for (const f of flakes){
+    f.drift += f.driftSpeed;
+    f.y += f.speed;
+    f.x += Math.sin(f.drift) * 0.6 + windX;
+    if (f.y > snowH + 6){ Object.assign(f, makeFlake(false)); }
+    if (f.x > snowW + 6) f.x = -6; else if (f.x < -6) f.x = snowW + 6;
+    snowCtx.beginPath();
+    snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    snowCtx.fillStyle = "rgba(255,255,255," + f.alpha + ")";
+    snowCtx.fill();
+  }
+  requestAnimationFrame(stepSnow);
+}
+addEventListener("pointermove", e => {
+  if (lastMouseX !== null) windTarget = clamp((e.clientX - lastMouseX) * 0.12, -3, 3);
+  lastMouseX = e.clientX;
+}, {passive:true});
+sizeSnow(); stepSnow();
+
+/* ---------- Canvas: конфетти и салют ---------- */
+const confCanvas = $("#confettiCanvas");
+const confCtx = confCanvas.getContext("2d");
+let confW = 0, confH = 0, particles = [];
+function sizeConfetti(){ confW = confCanvas.width = innerWidth; confH = confCanvas.height = innerHeight; }
+function burst(x, y, count = 90){
+  const palette = ["#ffd76a","#ff5d73","#2ec98f","#7ab8ff","#ffffff","#ff9d5c"];
+  for (let i = 0; i < count; i++){
+    const angle = rand(0, Math.PI * 2), power = rand(2, 9);
+    particles.push({
+      x, y, vx: Math.cos(angle) * power, vy: Math.sin(angle) * power - rand(2, 6),
+      size: rand(4, 10), color: palette[Math.floor(rand(0, palette.length))],
+      rot: rand(0, Math.PI), vr: rand(-0.25, 0.25), life: rand(55, 110)
+    });
+  }
+}
+function stepConfetti(){
+  confCtx.clearRect(0, 0, confW, confH);
+  particles = particles.filter(p => p.life > 0);
+  for (const p of particles){
+    p.vy += 0.16; p.vx *= 0.985; p.vy *= 0.99;
+    p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life--;
+    confCtx.save();
+    confCtx.globalAlpha = clamp(p.life / 45, 0, 1);
+    confCtx.translate(p.x, p.y); confCtx.rotate(p.rot);
+    confCtx.fillStyle = p.color;
+    confCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+    confCtx.restore();
+  }
+  requestAnimationFrame(stepConfetti);
+}
+function fireworks(){
+  for (let i = 0; i < 6; i++){
+    setTimeout(() => burst(rand(innerWidth * 0.12, innerWidth * 0.88), rand(innerHeight * 0.15, innerHeight * 0.5), 110), i * 320);
+  }
+  playArpeggio([523, 659, 784, 1047]);
+}
+sizeConfetti(); stepConfetti();
+addEventListener("resize", () => { sizeSnow(); sizeConfetti(); });
+
+/* ---------- Web Audio: звуки и мелодия ---------- */
+let audioCtx = null;
+function ac(){
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq, dur = 0.18, type = "triangle", vol = 0.12, delay = 0){
+  try{
+    const ctx = ac(), t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }catch(e){ /* звук не критичен */ }
+}
+function playArpeggio(notes){ notes.forEach((n, i) => tone(n, 0.22, "triangle", 0.11, i * 0.09)); }
+
+/* ---------- Обратный отсчёт ---------- */
+function formatLeft(ms){
+  if (ms <= 0) return "уже наступил!";
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  const pad = n => String(n).padStart(2, "0");
+  return d > 0 ? d + " дн · " + pad(h) + ":" + pad(m) + ":" + pad(sec)
+               : pad(h) + ":" + pad(m) + ":" + pad(sec);
+}
+function tickCountdowns(){
+  const now = Date.now();
+  $("#cdNewYear").innerHTML = formatLeft(new Date(2027, 0, 1).getTime() - now).replace(/(\d)/g, "$1");
+  $("#cdDeadline").textContent = formatLeft(new Date(2026, 11, 18, 23, 59, 59).getTime() - now);
+}
+tickCountdowns(); setInterval(tickCountdowns, 1000);
+
+/* ---------- Персонализация открытки ---------- */
+function syncCard(){
+  const to = $("#toName").value.trim() || "Дорогой друг";
+  const cls = $("#toClass").value.trim();
+  const from = $("#fromName").value.trim() || "ученики школы №36";
+  $("#cardTo").textContent = to;
+  $("#cardClass").textContent = cls ? ", " + cls + "!" : "!";
+  $("#cardFrom").textContent = from;
+}
+["toName","toClass","fromName"].forEach(id => $("#" + id).addEventListener("input", syncCard));
+$("#personalizeForm").addEventListener("submit", e => e.preventDefault());
+syncCard();
+
+/* ---------- Переворот открытки ---------- */
+const postcard = $("#postcard");
+function flipCard(){
+  postcard.classList.toggle("opened");
+  if (postcard.classList.contains("opened")){
+    const r = postcard.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + 90, 70);
+    tone(880, 0.25, "sine", 0.1);
+  }
+}
+postcard.addEventListener("click", flipCard);
+postcard.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " "){ e.preventDefault(); flipCard(); }
+});
+$("#flipBtn").addEventListener("click", flipCard);
+$("#printBtn").addEventListener("click", () => window.print());
+
+/* ---------- Появление блоков при прокрутке ---------- */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("visible"); revealObs.unobserve(en.target); } });
+}, {threshold: 0.12});
+$$(".reveal").forEach(el => revealObs.observe(el));
+
+/* ---------- Наряжаем ёлку ---------- */
+const treeStage = $("#treeStage");
+let chosen = {kind:"ball", color:"#e63950", glyph:"★"};
+function updateOrnCount(){ $("#ornCount").textContent = $$(".orn", treeStage).length; }
+function placeOrnament(xPct, yPct, data){
+  const o = data || chosen;
+  const el = document.createElement("span");
+  el.className = "orn " + o.kind;
+  el.style.left = xPct + "%";
+  el.style.top = yPct + "%";
+  if (o.kind === "ball"){
+    const size = 20 + yPct * 0.18;
+    el.style.width = el.style.height = size + "px";
+    el.style.background = o.color;
+  }else{
+    el.textContent = o.glyph;
+    el.style.color = o.color || "#ffd76a";
+    el.style.fontSize = "30px";
+  }
+  treeStage.appendChild(el);
+  updateOrnCount();
+  return el;
+}
+$("#palette").addEventListener("click", e => {
+  const btn = e.target.closest(".swatch");
+  if (!btn) return;
+  $$(".swatch").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  chosen = {
+    kind: btn.dataset.kind,
+    color: btn.dataset.color || (btn.dataset.glyph === "❄" ? "#bfe3ff" : btn.dataset.glyph === "♥" ? "#ff8fa3" : "#ffd76a"),
+    glyph: btn.dataset.glyph || "●"
+  };
+  tone(660, 0.1, "sine", 0.07);
+});
+treeStage.addEventListener("pointerdown", e => {
+  const r = treeStage.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width * 100;
+  const y = (e.clientY - r.top) / r.height * 100;
+  if (x < 4 || x > 96 || y < 8 || y > 94) return;
+  placeOrnament(x, y);
+  tone(rand(700, 1100), 0.12, "sine", 0.08);
+});
+const treeSpots = [
+  [50,18],[42,26],[58,28],[36,34],[64,36],[50,40],[30,46],[70,48],[45,52],[58,56],
+  [26,60],[74,62],[40,66],[62,70],[50,74],[32,78],[68,80],[44,84],[56,88],[38,90]
+];
+function randomDecorate(count){
+  const paletteData = [
+    {kind:"ball", color:"#e63950"}, {kind:"ball", color:"#ffb52e"}, {kind:"ball", color:"#3a86ff"},
+    {kind:"ball", color:"#2ec98f"}, {kind:"ball", color:"#ff8fab"},
+    {kind:"glyph", glyph:"★", color:"#ffd76a"}, {kind:"glyph", glyph:"❄", color:"#bfe3ff"}
+  ];
+  const spots = [...treeSpots].sort(() => Math.random() - 0.5).slice(0, count);
+  spots.forEach(([x, y], i) => setTimeout(() => {
+    placeOrnament(x + rand(-3, 3), y + rand(-2, 2), paletteData[Math.floor(rand(0, paletteData.length))]);
+    tone(rand(600, 1200), 0.1, "sine", 0.05);
+  }, i * 110));
+}
+$("#randomDecorateBtn").addEventListener("click", () => randomDecorate(12));
+$("#clearOrnBtn").addEventListener("click", () => { $$(".orn", treeStage).forEach(o => o.remove()); updateOrnCount(); });
+const starSwitch = $("#starSwitch");
+function setStar(on){
+  $("#treeStar").classList.toggle("lit", on);
+  starSwitch.classList.toggle("on", on);
+  starSwitch.setAttribute("aria-checked", on);
+}
+starSwitch.addEventListener("click", () => {
+  const on = !$("#treeStar").classList.contains("lit");
+  setStar(on);
+  if (on){
+    const r = $("#treeStar").getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 60);
+    playArpeggio([1047, 1319, 1568]);
+  }
+});
+setStar(true);
+randomDecorate(11);
+
+/* ---------- Сила снегопада ---------- */
+$("#snowRange").addEventListener("input", e => { snowTarget = snowLevels[Number(e.target.value)] || snowLevels[1]; });
+
+/* ============================================================
+   МИНИ-ИГРА «ПОЙМАЙ ПОДАРОК»
+   Цикл на requestAnimationFrame, спавн предметов, коллизии
+   с мешком, таймер, рекорд в localStorage.
+   ============================================================ */
+const arena = $("#arena"), basket = $("#basket");
+arena.tabIndex = 0;
+const GAME_TIME = 30;
+let game = null;
+
+function loadBest(){
+  try{ return Number(localStorage.getItem("school36_best") || 0); }catch(e){ return 0; }
+}
+function saveBest(v){ try{ localStorage.setItem("school36_best", v); }catch(e){} }
+$("#bestVal").textContent = loadBest();
+
+const itemKinds = [
+  {kind:"snow", char:"❄", points:1,  weight:62, speed:[95,150],  cls:""},
+  {kind:"gift", char:"🎁", points:3,  weight:16, speed:[135,190], cls:""},
+  {kind:"star", char:"⭐", points:5,  weight:7,  speed:[115,160], cls:"bonus"},
+  {kind:"coal", char:"●",  points:-2, weight:15, speed:[150,210], cls:"bad"}
+];
+function pickKind(){
+  let total = itemKinds.reduce((s, k) => s + k.weight, 0), roll = rand(0, total);
+  for (const k of itemKinds){ if ((roll -= k.weight) <= 0) return k; }
+  return itemKinds[0];
+}
+function moveBasket(clientX){
+  if (!game) return;
+  const r = arena.getBoundingClientRect();
+  game.basketX = clamp(clientX - r.left, 54, r.width - 54);
+  basket.style.left = game.basketX + "px";
+}
+arena.addEventListener("pointermove", e => moveBasket(e.clientX));
+arena.addEventListener("pointerdown", e => moveBasket(e.clientX));
+arena.addEventListener("keydown", e => {
+  if (!game) return;
+  const r = arena.getBoundingClientRect();
+  if (e.key === "ArrowLeft"){ game.basketX = clamp(game.basketX - 34, 54, r.width - 54); basket.style.left = game.basketX + "px"; e.preventDefault(); }
+  if (e.key === "ArrowRight"){ game.basketX = clamp(game.basketX + 34, 54, r.width - 54); basket.style.left = game.basketX + "px"; e.preventDefault(); }
+});
+function scorePop(x, y, text, color){
+  const el = document.createElement("span");
+  el.textContent = text;
+  el.style.cssText = "position:absolute;z-index:9;font-weight:800;font-size:24px;pointer-events:none;left:" + x + "px;top:" + y + "px;color:" + color;
+  arena.appendChild(el);
+  el.animate(
+    [{transform:"translateY(0) scale(1)", opacity:1}, {transform:"translateY(-52px) scale(1.3)", opacity:0}],
+    {duration:750, easing:"ease-out"}
+  ).onfinish = () => el.remove();
+}
+function catchItem(item, byClick){
+  if (!game || item.caught) return;
+  item.caught = true;
+  game.score = Math.max(0, game.score + item.def.points);
+  $("#scoreVal").textContent = game.score;
+  scorePop(item.x, Math.max(10, item.y), (item.def.points > 0 ? "+" : "") + item.def.points, item.def.points < 0 ? "#ff8fa3" : "#ffd76a");
+  if (item.def.kind === "coal"){ tone(140, 0.25, "sawtooth", 0.12); arena.classList.add("shake"); setTimeout(() => arena.classList.remove("shake"), 380); }
+  else if (item.def.kind === "star") playArpeggio([880, 1175, 1568]);
+  else if (item.def.kind === "gift"){ tone(660, 0.15, "triangle", 0.12); tone(990, 0.2, "triangle", 0.12, 0.09); }
+  else tone(1047, 0.12, "sine", 0.09);
+  item.el.remove();
+  game.items = game.items.filter(i => i !== item);
+}
+function spawnItem(r){
+  const def = pickKind();
+  const el = document.createElement("span");
+  el.className = "fall-item " + def.cls;
+  el.textContent = def.char;
+  el.setAttribute("aria-hidden", "true");
+  const item = {
+    def, el, x: rand(18, Math.max(60, r.width - 60)), y: -44,
+    speed: rand(def.speed[0], def.speed[1]) + (game ? game.elapsed * 2.2 : 0),
+    rot: rand(-24, 24), vr: rand(-40, 40), phase: rand(0, Math.PI * 2), caught: false
+  };
+  el.addEventListener("pointerdown", ev => { ev.stopPropagation(); catchItem(item, true); moveBasket(ev.clientX); });
+  arena.appendChild(el);
+  return item;
+}
+function gameLoop(now){
+  if (!game) return;
+  const r = arena.getBoundingClientRect();
+  const dt = Math.min(0.05, (now - game.lastT) / 1000);
+  game.lastT = now;
+  game.elapsed = (now - game.startT) / 1000;
+  const left = Math.max(0, GAME_TIME - game.elapsed);
+  $("#timeVal").textContent = Math.ceil(left);
+  $("#timerFill").style.width = (left / GAME_TIME * 100) + "%";
+  if (left <= 0){ endGame(); return; }
+  const interval = Math.max(320, 780 - game.elapsed * 13);
+  if (now - game.lastSpawn > interval){ game.items.push(spawnItem(r)); game.lastSpawn = now; }
+  const basketTop = r.height - 74;
+  for (const item of [...game.items]){
+    item.y += item.speed * dt;
+    item.rot += item.vr * dt;
+    const x = item.x + Math.sin(game.elapsed * 2 + item.phase) * 14;
+    item.el.style.transform = "translate(" + x + "px," + item.y + "px) rotate(" + item.rot + "deg)";
+    const centerX = x + 18;
+    if (!item.caught && item.y + 30 >= basketTop && item.y < r.height - 14 && Math.abs(centerX - game.basketX) < 58){
+      catchItem(item, false);
+    }else if (item.y > r.height + 30){
+      item.el.remove();
+      game.items = game.items.filter(i => i !== item);
+    }
+  }
+  game.raf = requestAnimationFrame(gameLoop);
+}
+function endGame(){
+  const finalScore = game.score;
+  cancelAnimationFrame(game.raf);
+  game.items.forEach(i => i.el.remove());
+  const best = Math.max(loadBest(), finalScore);
+  saveBest(best);
+  $("#bestVal").textContent = best;
+  game = null;
+  $("#gameStartBtn").textContent = "↺ Играть ещё раз";
+  $("#arenaMsgTitle").textContent = "Время вышло! Ваш результат: " + finalScore;
+  $("#arenaMsgText").textContent =
+    finalScore >= 25 ? "🏆 Восхитительно! Мешок школы №36 полон подарков — вы настоящий помощник Деда Мороза!" :
+    finalScore >= 12 ? "🎄 Отличная игра! Ещё чуть-чуть — и рекорд будет ваш. Попробуйте снова!" :
+    finalScore >= 1  ? "🎁 Хорошее начало! Двигайте мешок плавнее и старайтесь ловить звёзды." :
+                        "⛄ В этот раз мешок остался пустым — но следующая попытка обязательно удастся!";
+  $("#arenaMsg").classList.remove("hide");
+  const r = arena.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + 110, 110);
+  playArpeggio([523, 659, 784, 1047]);
+}
+$("#gameStartBtn").addEventListener("click", () => {
+  if (game){ cancelAnimationFrame(game.raf); game.items.forEach(i => i.el.remove()); }
+  const r = arena.getBoundingClientRect();
+  game = {
+    score: 0, items: [], basketX: r.width / 2,
+    startT: performance.now(), lastT: performance.now(), lastSpawn: 0, elapsed: 0, raf: 0
+  };
+  basket.style.left = game.basketX + "px";
+  $("#scoreVal").textContent = "0";
+  $("#timeVal").textContent = GAME_TIME;
+  $("#timerFill").style.width = "100%";
+  $("#arenaMsg").classList.add("hide");
+  $("#gameStartBtn").textContent = "▶ Идёт игра…";
+  arena.focus({preventScroll:true});
+  tone(523, 0.15, "triangle", 0.11); tone(784, 0.2, "triangle", 0.11, 0.12);
+  game.raf = requestAnimationFrame(gameLoop);
+});
+
+/* ---------- Коробки-сюрпризы ---------- */
+function openGift(box){
+  if (box.classList.contains("opened")) return;
+  box.classList.add("opened");
+  const textEl = box.closest(".gift-card").querySelector(".prize-text");
+  textEl.textContent = box.dataset.prize;
+  textEl.classList.add("prize");
+  const r = box.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + 30, 65);
+  playArpeggio([659, 880, 1109]);
+}
+$$(".gift-box").forEach(box => {
+  box.addEventListener("click", () => openGift(box));
+  box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openGift(box); } });
+});
+$("#resetGiftsBtn").addEventListener("click", () => {
+  $$(".gift-box").forEach(box => {
+    box.classList.remove("opened");
+    const t = box.closest(".gift-card").querySelector(".prize-text");
+    t.textContent = "Нажмите на коробку…";
+    t.classList.remove("prize");
+  });
+});
+
+/* ---------- Генератор пожеланий ---------- */
+const wishes = [
+  "Пусть Новый год принесёт школе №36 много улыбок, хороших оценок и весёлых перемен!",
+  "Желаем, чтобы в вашем окне всегда светился тёплый огонёк, а рядом были самые близкие люди.",
+  "Пусть каждый день нового года будет как подарок: сначала с трепетом ждёшь, а потом — восторг!",
+  "Снежинка за окном, ёлка в комнате и мечта, которая вот-вот сбудется. С Новым годом!",
+  "Пусть в новом году сбудутся все ваши самые смелые желания!",
+  "Желаем здоровья, верных друзей и каникул, полных санок, игр и смеха.",
+  "Пусть Дед Мороз положит под ёлку не только подарки, но и маленькое чудо.",
+  "Удачи в учёбе, вдохновения на уроках и радости в каждом дне нового года!",
+  "Пусть новый год будет добрым к ученикам и учителям школы №36 города Липецка!",
+  "Загадайте желание под бой курантов — звёзды уже услышали его и спешат помочь.",
+  "Пусть за окном кружится снег, а в доме пахнет мандаринами и счастьем.",
+  "Желаем, чтобы новый год стал для вас самой яркой главой удивительной истории!"
+];
+let currentWish = "", wishTimer = null;
+function showWish(){
+  clearInterval(wishTimer);
+  let text = wishes[Math.floor(Math.random() * wishes.length)];
+  if (text === currentWish) text = wishes[(wishes.indexOf(text) + 1) % wishes.length];
+  currentWish = text;
+  const el = $("#wishText");
+  el.textContent = "";
+  let i = 0;
+  wishTimer = setInterval(() => {
+    el.textContent = text.slice(0, ++i);
+    if (i >= text.length){
+      clearInterval(wishTimer);
+      const r = el.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + 30, 35);
+    }
+  }, 16);
+  tone(784, 0.12, "sine", 0.07);
+}
+$("#wishBtn").addEventListener("click", showWish);
+$("#copyWishBtn").addEventListener("click", async () => {
+  const status = $("#copyStatus");
+  if (!currentWish){ status.textContent = "Сначала нажмите «Новое пожелание»."; return; }
+  try{
+    await navigator.clipboard.writeText(currentWish);
+    status.textContent = "✓ Пожелание скопировано — можно отправить его друзьям!";
+  }catch(e){
+    status.textContent = "Не удалось скопировать автоматически — выделите текст пожелания вручную.";
+  }
+});
+
+/* ---------- Письмо Деду Морозу ---------- */
+$("#letterForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#letterName").value.trim();
+  const wish = $("#letterWish").value.trim();
+  if (!name || !wish) return;
+  const btn = e.target.querySelector("button[type=submit]");
+  const r = btn.getBoundingClientRect();
+  const fly = document.createElement("span");
+  fly.className = "flying-letter";
+  fly.textContent = "✉️";
+  fly.style.left = r.left + r.width / 2 + "px";
+  fly.style.top = r.top - 10 + "px";
+  document.body.appendChild(fly);
+  requestAnimationFrame(() => {
+    fly.style.transform = "translate(180px,-320px) scale(.35) rotate(24deg)";
+    fly.style.opacity = "0.25";
+  });
+  playArpeggio([587, 740, 880]);
+  setTimeout(() => {
+    fly.remove();
+    const reply = $("#santaReply");
+    reply.innerHTML = "🎅 <b>Ответ Деда Мороза:</b> «Дорогой(ая) " + name + "! Твоё письмо прилетело ко мне на волшебных санях. Желание «" + wish + "» я уже записал в свою большую книгу. Постарайся в новом году быть добрым(ой), помогать друзьям и радовать учителей школы №36 — и чудо обязательно случится!»";
+    reply.classList.add("show");
+    const chip = document.createElement("div");
+    chip.className = "letter-chip";
+    chip.innerHTML = "✉ <b>" + name + "</b>: «" + wish + "» — письмо уже в мешке Деда Мороза!";
+    $("#letterList").prepend(chip);
+    burst(r.left + r.width / 2, r.top, 70);
+    $("#letterWish").value = "";
+    $("#letterName").value = "";
+    $("#letterName").focus();
+  }, 1200);
+});
+
+/* ---------- Музыка: «Jingle Bells» на Web Audio API ---------- */
+const NOTE_FREQ = {C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88, C5:523.25, D5:587.33, E5:659.25, G5:783.99};
+const melody = [
+  ["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],
+  ["E4",1],["G4",1],["C4",1.5],["D4",0.5],["E4",4],
+  ["F4",1],["F4",1],["F4",1.5],["F4",0.5],["F4",1],["E4",1],["E4",1],["E4",1],
+  ["E4",1],["E4",1],["D4",1],["D4",1],["E4",1],["D4",2],["G4",2],
+  ["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],
+  ["E4",1],["G4",1],["C4",1.5],["D4",0.5],["E4",4],
+  ["F4",1],["F4",1],["F4",1.5],["F4",0.5],["F4",1],["E4",1],["E4",1],["E4",1],
+  ["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]
+];
+let musicPlaying = false, musicTimer = null, melodyIndex = 0;
+const musicBtn = $("#musicBtn");
+function playMelodyStep(){
+  if (!musicPlaying) return;
+  const [note, beats] = melody[melodyIndex];
+  const dur = beats * 0.34;
+  tone(NOTE_FREQ[note], dur * 0.92, "triangle", 0.11);
+  if (beats >= 1 && Math.random() > 0.45) tone(NOTE_FREQ[note] / 2, dur * 0.8, "sine", 0.045);
+  melodyIndex = (melodyIndex + 1) % melody.length;
+  musicTimer = setTimeout(playMelodyStep, dur * 1000);
+}
+musicBtn.addEventListener("click", () => {
+  musicPlaying = !musicPlaying;
+  musicBtn.setAttribute("aria-pressed", musicPlaying);
+  musicBtn.textContent = musicPlaying ? "❚❚ Выключить музыку" : "♪ Включить музыку";
+  if (musicPlaying){ ac(); playMelodyStep(); }
+  else clearTimeout(musicTimer);
+});
+
+/* ---------- Салют: две кнопки ---------- */
+$("#fireworksBtn").addEventListener("click", fireworks);
+$("#fireworksBtn2").addEventListener("click", fireworks);
+
+/* ---------- Блестящий след за курсором ---------- */
+let lastSparkle = 0;
+if (!reducedMotion){
+  addEventListener("pointermove", e => {
+    const now = performance.now();
+    if (now - lastSparkle < 70) return;
+    lastSparkle = now;
+    const s = document.createElement("span");
+    s.className = "sparkle";
+    s.textContent = Math.random() > 0.5 ? "✦" : "❄";
+    s.style.left = (e.clientX + rand(-8, 8)) + "px";
+    s.style.top = (e.clientY + rand(-4, 4)) + "px";
+    s.style.color = Math.random() > 0.6 ? "#bfe3ff" : "#ffd76a";
+    document.body.appendChild(s);
+    s.addEventListener("animationend", () => s.remove());
+  }, {passive:true});
+}
+
+/* ---------- Стартовый приветственный салют ---------- */
+addEventListener("load", () => {
+  document.body.classList.add("loaded");
+  setTimeout(() => {
+    burst(innerWidth * 0.28, innerHeight * 0.3, 80);
+    burst(innerWidth * 0.72, innerHeight * 0.24, 80);
+  }, 700);
+});
+</script>
+<script>
+/* ===== Красота v2: падающие звёзды и 3D-наклон открытки ===== */
+(function(){
+  "use strict";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Падающие звёзды: короткий светящийся штрих пролетает по небу */
+  function shootingStar(){
+    if (!reduce){
+      const s = document.createElement("span");
+      s.className = "shooting-star";
+      const fromX = innerWidth * (0.15 + Math.random() * 0.55);
+      const fromY = innerHeight * (0.05 + Math.random() * 0.3);
+      s.style.left = fromX + "px"; s.style.top = fromY + "px";
+      document.body.appendChild(s);
+      const dx = -(180 + Math.random() * 220), dy = 120 + Math.random() * 130;
+      s.animate([
+        {transform:"rotate(-32deg) translateX(0)", opacity:0},
+        {opacity:1, offset:.18},
+        {transform:"rotate(-32deg) translateX(" + dx + "px) translateY(" + dy * .36 + "px)", opacity:0}
+      ], {duration:1100, easing:"ease-out"}).onfinish = () => s.remove();
+    }
+    setTimeout(shootingStar, 6000 + Math.random() * 8000);
+  }
+  setTimeout(shootingStar, 2500);
+
+  /* 3D-наклон открытки за курсором + блик по лицевой стороне */
+  const scene = document.getElementById("card");
+  const tilt = document.getElementById("cardTilt");
+  const card = document.getElementById("postcard");
+  if (scene && tilt && card && !reduce){
+    scene.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      if (px < 0 || px > 1 || py < 0 || py > 1) return;
+      tilt.style.transform = "rotateY(" + ((px - .5) * 9).toFixed(2) + "deg) rotateX(" + ((.5 - py) * 7).toFixed(2) + "deg)";
+      card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+      card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+    });
+    scene.addEventListener("pointerleave", () => { tilt.style.transform = ""; });
+  }
+})();
+</script>
+
+</body>
+</html>
