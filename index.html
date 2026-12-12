@@ -1924,7 +1924,7 @@ function launchFlowery(){
     if (boss.state !== "omega" || !omega) return;
     const dx = omega.x - soul.x, dy = Math.abs(omega.y - soul.y);
     const tolY = Math.max(54, omegaW() * 0.42);
-    if (omega.mode === "charge" && c >= 0.35 && dx > -34 && dx < 200 && dy <= tolY) knockbackOmega();
+    if (omega.mode === "charge" && c >= 0.35 && dx > -34 && dx < 230 && dy <= tolY) knockbackOmega();
     else {
       petalBurst(soul.x, soul.y, 6);
       if (omega.mode === "charge" && c < 0.35) hintFlash("Слабовато! Держи Z дольше, чтобы зарядить душу.");
@@ -1953,7 +1953,7 @@ function launchFlowery(){
   }
   function startCharge(){
     omega.mode = "charge"; omega.modeT = 0;
-    const speed = clamp(W * 1.0, 520, 1250) + omega.hits * 20 + rand(0, 50);
+    const speed = clamp(W * 1.45, 700, 1900) + omega.hits * 25 + rand(0, 60);
     const gx = soul.x - omega.x, gy = omega.laneY - omega.y;
     const gl = Math.max(1, Math.hypot(gx, gy));
     omega.vx = (gx / gl) * speed; omega.vy = (gy / gl) * speed;
