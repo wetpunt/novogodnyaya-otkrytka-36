@@ -421,6 +421,21 @@ html.yandex-browser .panel,html.yandex-browser .nav,html.yandex-browser .count,h
 html.yandex-browser .marquee-track{animation-duration:44s}
 html.yandex-browser .btn-gold::after,html.yandex-browser .logo-star{animation:none}
 html.yandex-browser .bokeh{display:none}
+/* ===== Пасхалка: Flowery после 20 кликов по звезде ===== */
+.logo-star{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.flowery-layer{position:fixed;inset:0;z-index:130;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .22s ease}
+.flowery-layer.show{opacity:1}
+.flowery-layer.flowery-leaving{opacity:0;transition:opacity .3s ease}
+.flowery-buddy{position:absolute;left:0;top:0;width:clamp(106px,17vw,166px);will-change:transform}
+.flowery-buddy svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));animation:flowerySway .48s ease-in-out infinite alternate;transform-origin:50% 82%}
+@keyframes flowerySway{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-5px)}}
+.flowery-bubble{position:absolute;left:50%;bottom:calc(100% - 12px);transform:translateX(-50%);width:max-content;max-width:min(230px,62vw);background:#fff;color:#111;border:3px solid #111;border-radius:8px;padding:8px 12px 9px;font-size:clamp(14px,2.4vw,18px);font-weight:800;line-height:1.15;letter-spacing:.01em;box-shadow:5px 5px 0 rgba(0,0,0,.5);white-space:nowrap}
+.flowery-bubble::after{content:"";position:absolute;left:50%;bottom:-11px;width:14px;height:14px;background:#fff;border-right:3px solid #111;border-bottom:3px solid #111;transform:translateX(-50%) rotate(45deg)}
+.flowery-buddy.bubble-left .flowery-bubble{left:auto;right:calc(100% - 24px);transform:none}
+.flowery-buddy.bubble-left .flowery-bubble::after{left:auto;right:18px;transform:rotate(45deg)}
+html.yandex-browser .flowery-buddy svg{filter:none}
+@media (max-width:480px){.flowery-bubble{white-space:normal;text-align:center}}
+@media (prefers-reduced-motion:reduce){.flowery-layer,.flowery-layer.flowery-leaving{transition:none}.flowery-buddy svg{animation:none}}
 @media (pointer:coarse){
   body::before{display:none}
   .bokeh{display:none}
@@ -428,7 +443,7 @@ html.yandex-browser .bokeh{display:none}
 }
 @media (max-width:760px){.hang{display:none}.card-flake{display:none}}
 @media print{
-  header,.garland,.hero-cta,.personalize,.card-controls,.marquee,section,#snowCanvas,#confettiCanvas,.side-panel .control-row{display:none!important}
+  header,.garland,.hero-cta,.personalize,.card-controls,.marquee,section,#snowCanvas,#confettiCanvas,.flowery-layer,.side-panel .control-row{display:none!important}
   body{background:#fff}
   .postcard{transform:none!important;box-shadow:none}
   .card-back{position:relative;transform:none;backface-visibility:visible}
@@ -1337,6 +1352,180 @@ musicBtn.addEventListener("click", () => {
   if (musicPlaying){ ac(); playMelodyStep(); }
   else clearTimeout(musicTimer);
 });
+
+/* ---------- Пасхалка: ускоренная мелодия «Flower Man» (240 BPM) ---------- */
+const FLOWERY_STEP = 60 / 240 / 2; /* восьмая нота при 240 BPM = 0.125 c: исходный трек идёт на 160 BPM */
+function midiFreq(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+function toneAt(freq, when, dur, type, vol){
+  try{
+    const ctx = ac(), osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, when);
+    gain.gain.setValueAtTime(0.0001, when);
+    gain.gain.exponentialRampToValueAtTime(vol, when + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(when); osc.stop(when + dur + 0.03);
+  }catch(e){ /* звук не критичен */ }
+}
+const fmChords = [
+  {bass:49, tones:[61,64,68,73]}, /* C#m */
+  {bass:45, tones:[69,73,76,73]}, /* A */
+  {bass:52, tones:[64,68,71,76]}, /* E */
+  {bass:47, tones:[71,66,75,71]}, /* B */
+  {bass:49, tones:[61,64,68,73]}, /* C#m */
+  {bass:45, tones:[69,73,76,73]}, /* A */
+  {bass:54, tones:[66,69,73,78]}, /* F#m */
+  {bass:47, tones:[71,66,75,71]}  /* B */
+];
+const flowerySequence = [];
+[71,66,73,71,66,73,76,73].forEach((lead, i) => { /* фирменный заход B–F#–C# */
+  flowerySequence.push({bass:49 + [0,12,0,12,0,12,7,12][i], lead, sparkle:i === 6});
+});
+fmChords.forEach(chord => {
+  [0,1,2,3,2,1,2,0].forEach((ti, i) => {
+    flowerySequence.push({bass:chord.bass + [0,12,0,7,12,0,7,12][i], lead:chord.tones[ti], sparkle:i === 3 || i === 7});
+  });
+});
+let flowerManTimer = null;
+function stopFlowerMan(){
+  if (flowerManTimer){ clearInterval(flowerManTimer); flowerManTimer = null; }
+}
+function startFlowerMan(){
+  stopFlowerMan();
+  const ctx = ac();
+  let step = 0, nextTime = ctx.currentTime + 0.08;
+  flowerManTimer = setInterval(() => {
+    while (nextTime < ctx.currentTime + 0.18){
+      if (step >= flowerySequence.length){ stopFlowerMan(); return; }
+      const s = flowerySequence[step];
+      toneAt(midiFreq(s.bass), nextTime, FLOWERY_STEP * 0.95, "triangle", 0.16);
+      toneAt(midiFreq(s.lead), nextTime, FLOWERY_STEP * 0.9, "square", 0.075);
+      if (s.sparkle) toneAt(midiFreq(s.lead + 12), nextTime, FLOWERY_STEP * 0.7, "square", 0.025);
+      step++; nextTime += FLOWERY_STEP;
+    }
+  }, 30);
+}
+
+/* ---------- Пасхалка: 20 кликов по звезде вызывают Flowery ---------- */
+const starEl = $(".logo-star");
+let starClicks = 0, floweryActive = false;
+const flowerySvg = `<svg viewBox="0 0 200 222" role="img" aria-label="Flowery">
+  <path d="M100 132 C93 162 105 184 100 214" fill="none" stroke="#2e9e5b" stroke-width="11" stroke-linecap="round"/>
+  <path d="M100 164 C74 154 54 160 42 140 C66 132 88 142 100 164 Z" fill="#35b36b" stroke="#187a42" stroke-width="3"/>
+  <path d="M100 178 C126 168 146 174 158 154 C134 146 112 156 100 178 Z" fill="#35b36b" stroke="#187a42" stroke-width="3"/>
+  <g fill="#fff8e7" stroke="#e3c58a" stroke-width="3">
+    <ellipse cx="100" cy="30" rx="21" ry="40"/>
+    <ellipse cx="100" cy="30" rx="21" ry="40" transform="rotate(45 100 82)"/>
+    <ellipse cx="100" cy="30" rx="21" ry="40" transform="rotate(90 100 82)"/>
+    <ellipse cx="100" cy="30" rx="21" ry="40" transform="rotate(135 100 82)"/>
+    <ellipse cx="100" cy="30" rx="21" ry="40" transform="rotate(180 100 82)"/>
+    <ellipse cx="100" cy="30" rx="21" ry="40" transform="rotate(225 100 82)"/>
+    <ellipse cx="100" cy="30" rx="21" ry="40" transform="rotate(270 100 82)"/>
+    <ellipse cx="100" cy="30" rx="21" ry="40" transform="rotate(315 100 82)"/>
+  </g>
+  <ellipse cx="100" cy="84" rx="49" ry="54" fill="#ffd76a" stroke="#d99a16" stroke-width="4"/>
+  <ellipse cx="82" cy="80" rx="7" ry="13" fill="#171717"/>
+  <ellipse cx="118" cy="80" rx="7" ry="13" fill="#171717"/>
+  <circle cx="85" cy="75" r="2.5" fill="#fff"/>
+  <circle cx="121" cy="75" r="2.5" fill="#fff"/>
+  <path d="M74 64 Q82 58 90 63 M110 63 Q118 58 126 64" fill="none" stroke="#8a5a00" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="70" cy="100" rx="10" ry="6" fill="#ff9d9d" opacity=".65"/>
+  <ellipse cx="130" cy="100" rx="10" ry="6" fill="#ff9d9d" opacity=".65"/>
+  <path d="M76 102 Q101 126 124 98" fill="none" stroke="#6b3a00" stroke-width="5" stroke-linecap="round"/>
+</svg>`;
+function sampleFloweryPath(points, t){
+  const segments = points.length - 1;
+  const scaled = clamp(t, 0, 1) * segments;
+  const i = Math.min(segments - 1, Math.floor(scaled));
+  const local = scaled - i;
+  const ease = 0.5 - 0.5 * Math.cos(local * Math.PI);
+  const a = points[i], b = points[i + 1];
+  return {x:a.x + (b.x - a.x) * ease, y:a.y + (b.y - a.y) * ease, dx:b.x - a.x};
+}
+function launchFlowery(){
+  if (floweryActive) return;
+  floweryActive = true;
+  if (musicPlaying){ /* пасхалка не должна спорить с «Jingle Bells» */
+    musicPlaying = false; clearTimeout(musicTimer);
+    musicBtn.setAttribute("aria-pressed", "false");
+    musicBtn.textContent = "♪ Включить музыку";
+  }
+  const layer = document.createElement("div");
+  layer.className = "flowery-layer";
+  layer.setAttribute("role", "img");
+  layer.setAttribute("aria-label", "Flowery: it's me flowery");
+  layer.innerHTML = '<div class="flowery-buddy" id="floweryBuddy"><div class="flowery-bubble" aria-hidden="true"><span class="flowery-text"></span></div>' + flowerySvg + "</div>";
+  document.body.appendChild(layer);
+  const buddy = layer.querySelector(".flowery-buddy");
+  const textEl = layer.querySelector(".flowery-text");
+  const rect = starEl.getBoundingClientRect();
+  const startX = rect.left + rect.width / 2, startY = rect.top + rect.height / 2;
+  buddy.style.transform = "translate(" + startX + "px," + startY + "px) translate(-50%,-50%) rotate(0deg)";
+  burst(startX, startY, 70);
+  startFlowerMan();
+  const phrase = "it's me flowery";
+  let shown = 0;
+  const typeTimer = setInterval(() => {
+    shown++;
+    textEl.textContent = phrase.slice(0, shown);
+    const ch = phrase[shown - 1];
+    if (ch && ch !== " ") tone(shown % 2 ? 980 : 740, 0.045, "square", 0.04);
+    if (shown >= phrase.length) clearInterval(typeTimer);
+  }, 42);
+  const totalMs = flowerySequence.length * FLOWERY_STEP * 1000 + 500;
+  let rafId = null, startedAt = null, finished = false;
+  const cleanup = () => {
+    if (finished) return;
+    finished = true;
+    cancelAnimationFrame(rafId);
+    clearInterval(typeTimer);
+    stopFlowerMan();
+    layer.classList.add("flowery-leaving");
+    setTimeout(() => { layer.remove(); floweryActive = false; }, reducedMotion ? 60 : 320);
+  };
+  requestAnimationFrame(() => layer.classList.add("show"));
+  if (reducedMotion){
+    const x = innerWidth / 2, y = Math.max(150, innerHeight * 0.34);
+    buddy.style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%) rotate(0deg)";
+    buddy.classList.toggle("bubble-left", x > innerWidth * 0.62);
+    setTimeout(cleanup, totalMs);
+    return;
+  }
+  const w = innerWidth, h = innerHeight;
+  const top = Math.max(104, h * 0.18), bottom = Math.max(top + 90, h - 196);
+  const points = [
+    {x:startX, y:startY},
+    {x:Math.max(74, w * 0.16), y:top + 34},
+    {x:w * 0.82, y:top},
+    {x:Math.max(120, w * 0.88), y:(top + bottom) / 2},
+    {x:w * 0.24, y:bottom},
+    {x:w * 0.58, y:top + (bottom - top) * 0.36},
+    {x:w * 0.84, y:Math.max(top, bottom - 24)},
+    {x:w * 0.18, y:top + 64},
+    {x:w * 0.5, y:(top + bottom) / 2}
+  ];
+  const frame = ts => {
+    if (startedAt === null) startedAt = ts;
+    const t = clamp((ts - startedAt) / totalMs, 0, 1);
+    const pos = sampleFloweryPath(points, t);
+    const bob = Math.sin(ts / 150) * 9;
+    const tilt = clamp(pos.dx / 22, -13, 13) + Math.sin(ts / 420) * 3;
+    buddy.style.transform = "translate(" + pos.x + "px," + (pos.y + bob) + "px) translate(-50%,-50%) rotate(" + tilt + "deg)";
+    buddy.classList.toggle("bubble-left", pos.x > innerWidth * 0.62);
+    if (t >= 1){ cleanup(); return; }
+    rafId = requestAnimationFrame(frame);
+  };
+  rafId = requestAnimationFrame(frame);
+}
+if (starEl){
+  starEl.addEventListener("click", e => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (floweryActive) return;
+    starClicks++;
+    if (starClicks >= 20){ starClicks = 0; launchFlowery(); }
+  }, {passive:false});
+}
 
 /* ---------- Салют: две кнопки ---------- */
 $("#fireworksBtn").addEventListener("click", fireworks);
