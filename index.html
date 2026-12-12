@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#06122b">
 <title>Интерактивная новогодняя открытка · Школа №36 (Липецк)</title>
 <meta name="description" content="Интерактивная новогодняя открытка школы №36 города Липецка: анимированная ёлка, мини-игра «Поймай подарок», сюрпризы и письмо Деду Морозу. Новогодний марафон, задание №2.">
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="dns-prefetch" href="//fonts.gstatic.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;700;800&display=swap">
@@ -21,14 +23,14 @@
   --shadow:0 24px 60px rgba(2,6,23,.45);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
   font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
   color:#eef2ff; background:
     radial-gradient(1200px 600px at 80% -5%, #26437e 0%, transparent 60%),
     radial-gradient(900px 500px at 10% 10%, #173364 0%, transparent 55%),
     linear-gradient(180deg,var(--night) 0%,var(--night2) 45%,#081736 100%);
-  min-height:100vh; overflow-x:hidden;
+  min-height:100vh; min-height:100svh; overflow-x:hidden;
 }
 ::selection{background:var(--gold);color:#3a2a00}
 #snowCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -197,7 +199,7 @@ input[type=range]{width:100%;accent-color:var(--gold2);height:28px}
 .stat strong.gold{color:var(--gold)}
 .timerbar{height:8px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
 .timerbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));transition:width .2s linear}
-.arena{position:relative;height:400px;overflow:hidden;cursor:pointer;touch-action:none;
+.arena{position:relative;height:400px;overflow:hidden;cursor:pointer;touch-action:none;overscroll-behavior:contain;
   background:radial-gradient(500px 240px at 50% 0%,rgba(147,183,255,.28),transparent 70%),linear-gradient(180deg,#0d2657,#122f66 72%,#274b8f)}
 .arena .moon{position:absolute;top:22px;right:34px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fff8dd,#f3d98b);box-shadow:0 0 34px rgba(255,225,150,.65)}
 .arena-ground{position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(180deg,#ffffff,#c9dcfb);border-radius:50% 50% 0 0/26px 26px 0 0}
@@ -414,6 +416,11 @@ footer::before{content:"";display:block;height:4px;background:linear-gradient(90
 .foot a.school-vk{color:var(--gold);font-weight:700;text-decoration:none;border-bottom:1px dashed rgba(255,215,106,.6)}
 .foot a.school-vk:hover{color:#ffe9a8}
 .panel,.count,.personalize,.switch-row{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.yandex-browser body::before{display:none}
+html.yandex-browser .panel,html.yandex-browser .nav,html.yandex-browser .count,html.yandex-browser .personalize{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.yandex-browser .marquee-track{animation-duration:44s}
+html.yandex-browser .btn-gold::after,html.yandex-browser .logo-star{animation:none}
+html.yandex-browser .bokeh{display:none}
 @media (pointer:coarse){
   body::before{display:none}
   .bokeh{display:none}
@@ -429,6 +436,7 @@ footer::before{content:"";display:block;height:4px;background:linear-gradient(90
 }
 
 </style>
+<script>if(/YaBrowser/i.test(navigator.userAgent)){document.documentElement.classList.add('yandex-browser');}</script>
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
@@ -482,7 +490,7 @@ footer::before{content:"";display:block;height:4px;background:linear-gradient(90
         <p>Напишите имя — и открытка сразу станет личной. Она обновится на обороте карточки справа.</p>
         <div class="pers-grid">
           <div><label for="toName">Кому открытка</label><input id="toName" type="text" value="Дорогой друг" maxlength="32" autocomplete="off"></div>
-          <div><label for="toClass">Класс</label><input id="toClass" type="text" value="3 «А»" maxlength="10" autocomplete="off"></div>
+          <div><label for="toClass">Класс</label><input id="toClass" type="text" value="5 «А»" maxlength="10" autocomplete="off"></div>
           <div><label for="fromName">От кого</label><input id="fromName" type="text" value="ученики школы №36" maxlength="32" autocomplete="off"></div>
         </div>
       </form>
@@ -508,7 +516,7 @@ footer::before{content:"";display:block;height:4px;background:linear-gradient(90
           <span class="hint">Нажмите на открытку, чтобы открыть её ↻</span>
         </div>
         <div class="card-face card-back">
-          <div class="dear"><span id="cardTo">Дорогой друг</span><span id="cardClass">, 3 «А»!</span></div>
+          <div class="dear"><span id="cardTo">Дорогой друг</span><span id="cardClass">, 5 «А»!</span></div>
           <p>Поздравляем вас с наступающим Новым годом от всей <b>школы №36 города Липецка</b>!</p>
           <p>Пусть этот год будет добрым и светлым: пусть сбываются мечты, рядом будут верные друзья, а каждый день приносит что-то хорошее и удивительное.</p>
           <p>Мы подготовили целую интерактивную сказку: полистайте страницу вниз — там <b>живая ёлка</b>, мини-игра «Поймай подарок», волшебные коробки с сюрпризами и почта для самого Деда Мороза.</p>
@@ -747,6 +755,7 @@ const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const rand = (a, b) => a + Math.random() * (b - a);
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarsePointer = matchMedia("(pointer: coarse)").matches; /* телефон/планшет */
+const isYandex = /YaBrowser/i.test(navigator.userAgent); /* Yandex Browser бережём отдельно */
 function canvasDPR(){ return Math.min(window.devicePixelRatio || 1, innerWidth < 640 ? 1.5 : 2); }
 
 /* ---------- Гирлянда из лампочек ---------- */
@@ -769,7 +778,7 @@ const snowCtx = snowCanvas.getContext("2d");
 let snowW = 0, snowH = 0, flakes = [], windX = 0, windTarget = 0, lastMouseX = null, snowFrame = 0;
 const snowLevels = [70, 170, 320];
 let snowTarget = snowLevels[1];
-if (innerWidth < 640){ /* на телефоне снег полегче, чтобы не грелся процессор */
+if (innerWidth < 640 || isYandex){ /* на телефоне и в Yandex снег полегче, чтобы не грелся процессор */
   snowTarget = snowLevels[0];
   const snowRangeInit = document.getElementById("snowRange");
   if (snowRangeInit) snowRangeInit.value = "0";
@@ -866,7 +875,17 @@ function fireworks(){
   playArpeggio([523, 659, 784, 1047]);
 }
 sizeConfetti(); /* цикл конфетти стартует сам, только когда нужен салют */
-addEventListener("resize", () => { sizeSnow(); sizeConfetti(); });
+let resizeTimer = null, lastWinW = innerWidth, lastWinH = innerHeight;
+addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const widthChanged = Math.abs(innerWidth - lastWinW) > 2;
+    const heightDelta = Math.abs(innerHeight - lastWinH);
+    lastWinW = innerWidth; lastWinH = innerHeight;
+    if (!widthChanged && heightDelta < 180) return; /* Яндекс/Chrome Android: адресная строка спряталась при скролле — канвасы не трогаем */
+    sizeSnow(); sizeConfetti();
+  }, 120);
+});
 
 /* ---------- Web Audio: звуки и мелодия ---------- */
 let audioCtx = null;
@@ -1326,7 +1345,7 @@ $("#fireworksBtn2").addEventListener("click", fireworks);
 /* ---------- Блестящий след за курсором ---------- */
 let lastSparkle = 0;
 const finePointer = matchMedia("(pointer: fine)").matches;
-if (!reducedMotion && finePointer){ /* блёстки за курсором — только для мыши, не для пальца при скролле */
+if (!reducedMotion && finePointer && !isYandex){ /* блёстки за курсором — только для мыши, не для пальца при скролле */
   addEventListener("pointermove", e => {
     const now = performance.now();
     if (now - lastSparkle < 70) return;
@@ -1381,7 +1400,8 @@ addEventListener("load", () => {
   const tilt = document.getElementById("cardTilt");
   const card = document.getElementById("postcard");
   const finePointer2 = matchMedia("(pointer: fine)").matches;
-  if (scene && tilt && card && !reduce && finePointer2){
+  const isYa2 = /YaBrowser/i.test(navigator.userAgent);
+  if (scene && tilt && card && !reduce && finePointer2 && !isYa2){
     scene.addEventListener("pointermove", e => {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width;
