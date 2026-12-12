@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06122b">
 <title>Интерактивная новогодняя открытка · Школа №36 (Липецк)</title>
 <meta name="description" content="Интерактивная новогодняя открытка школы №36 города Липецка: анимированная ёлка, мини-игра «Поймай подарок», сюрпризы и письмо Деду Морозу. Новогодний марафон, задание №2.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,7 +199,7 @@ input[type=range]{width:100%;accent-color:var(--gold2);height:28px}
   background:radial-gradient(500px 240px at 50% 0%,rgba(147,183,255,.28),transparent 70%),linear-gradient(180deg,#0d2657,#122f66 72%,#274b8f)}
 .arena .moon{position:absolute;top:22px;right:34px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fff8dd,#f3d98b);box-shadow:0 0 34px rgba(255,225,150,.65)}
 .arena-ground{position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(180deg,#ffffff,#c9dcfb);border-radius:50% 50% 0 0/26px 26px 0 0}
-.basket{position:absolute;bottom:16px;width:104px;height:58px;transform:translateX(-50%);z-index:5;
+.basket{position:absolute;left:50%;bottom:16px;width:104px;height:58px;transform:translateX(-50%);z-index:5;
   background:linear-gradient(180deg,#b4532a,#8a3b1d);clip-path:polygon(2% 0,98% 0,86% 100%,14% 100%);
   box-shadow:inset 0 -10px 14px rgba(0,0,0,.3);display:grid;place-items:center;color:#ffe1b3;font-size:24px}
 .basket::before{content:"";position:absolute;top:-3px;left:0;right:0;height:10px;border-radius:6px;background:#6e2c13}
@@ -261,17 +262,83 @@ footer{margin-top:56px;border-top:1px solid var(--border);background:rgba(4,10,2
 .shake{animation:shake .35s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @media (max-width:960px){
-  .hero{grid-template-columns:1fr;padding-top:36px}
-  .tree-layout,.two-col{grid-template-columns:1fr}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:36px}
+  .tree-layout,.two-col{grid-template-columns:minmax(0,1fr)}
   .nav-links a.hide-m{display:none}
   .gifts{grid-template-columns:1fr}
 }
-@media (max-width:560px){
-  .pers-grid{grid-template-columns:1fr}
-  .postcard{height:640px}
-  .arena{height:340px}
+@media (max-width:640px){
+  body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+  button,a,input,.tree-stage,.arena{touch-action:manipulation}
+  .arena{touch-action:pan-y}
+  .wrap{width:94%}
+  header{top:6px}
+  .nav{padding:8px 10px;gap:8px;border-radius:16px}
+  .logo{gap:9px}
+  .logo-star{width:34px;height:34px;border-radius:11px;font-size:18px}
+  .logo>span:last-child{font-size:13.5px;white-space:nowrap}
+  .logo small{display:none}
   .nav-links a{display:none}
-  .count{min-width:calc(50% - 6px)}
+  #fireworksBtn{padding:8px 12px;font-size:12.5px;border-radius:12px;flex:none}
+  .hero{padding:26px 0 16px;gap:26px}
+  h1{font-size:clamp(36px,10.5vw,46px)}
+  .lead{font-size:15.5px}
+  .badge{font-size:11px;letter-spacing:.04em;padding:8px 12px;max-width:100%;white-space:normal;text-align:center;line-height:1.45}
+  h1{overflow-wrap:break-word}
+  .count span{font-size:10px}
+  .logo{min-width:0}
+  .logo>span:last-child{overflow:hidden;text-overflow:ellipsis}
+  .hero-cta .btn{flex:1 1 100%}
+  .hero-cta{gap:9px;margin-top:20px}
+  .countdowns{gap:8px;margin-top:20px}
+  .count{flex:1 1 calc(50% - 4px);min-width:0;padding:10px 12px}
+  .count strong{font-size:15.5px}
+  .personalize{padding:15px;margin-top:16px}
+  .pers-grid{grid-template-columns:1fr}
+  .pers-grid input,.field input,.field textarea{font-size:16px}
+  .postcard{height:606px}
+  .card-front{padding:26px 20px}
+  .card-back{padding:28px 22px}
+  .card-back .dear{font-size:24px}
+  .card-back p{font-size:14px;line-height:1.55}
+  .card-sign{font-size:18px}
+  .wreath{width:158px;height:158px;border-width:16px}
+  .wreath .berry{width:12px;height:12px;margin:-6px;transform:rotate(var(--a)) translateY(-66px)}
+  .wreath .wstar{font-size:42px}
+  .card-front h2{font-size:30px}
+  .marquee-track{font-size:18px;gap:30px}
+  section{padding:30px 0 6px}
+  .sec-head{margin-bottom:20px}
+  .sec-head h2{font-size:29px}
+  .tree-stage-wrap{padding:16px 12px 12px}
+  .orn-count{top:10px;left:10px;font-size:12px;padding:6px 11px}
+  .side-panel,.form-panel,.wish-panel{padding:20px}
+  .swatch{width:44px;height:44px}
+  input[type=range]{height:34px}
+  .game-top{padding:14px}
+  .scoreboard{flex:1 1 100%}
+  .stat{flex:1;min-width:0;padding:8px 6px}
+  #gameStartBtn{flex:1 1 100%}
+  .arena{height:320px}
+  .fall-item{font-size:32px}
+  .basket{width:92px;height:52px;bottom:10px}
+  .arena-msg h3{font-size:30px}
+  .legend{padding:12px 16px;gap:10px;font-size:12.5px}
+  .gift-card{padding:22px 16px 16px}
+  .wish-text{font-size:21px}
+  .switch-row{padding:12px 14px}
+  footer .foot{padding:24px 0 22px}
+  .foot-links .btn{flex:1 1 auto}
+  .bokeh{display:none}
+  body::before{animation:none;opacity:.38;filter:blur(18px)}
+}
+@media (max-width:400px){
+  .logo>span:last-child{font-size:12.5px}
+  #fireworksBtn{padding:7px 10px;font-size:12px}
+  h1{font-size:33px}
+  .count strong{font-size:14px}
+  .postcard{height:628px}
+  .sec-head h2{font-size:26px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -340,6 +407,7 @@ footer::before{content:"";display:block;height:4px;background:linear-gradient(90
 .btn-vk:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(43,108,184,.55)}
 .foot a.school-vk{color:var(--gold);font-weight:700;text-decoration:none;border-bottom:1px dashed rgba(255,215,106,.6)}
 .foot a.school-vk:hover{color:#ffe9a8}
+.panel,.count,.personalize,.switch-row{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 @media (max-width:760px){.hang{display:none}.card-flake{display:none}}
 @media print{
   header,.garland,.hero-cta,.personalize,.card-controls,.marquee,section,#snowCanvas,#confettiCanvas,.side-panel .control-row{display:none!important}
@@ -688,6 +756,11 @@ const snowCtx = snowCanvas.getContext("2d");
 let snowW = 0, snowH = 0, flakes = [], windX = 0, windTarget = 0, lastMouseX = null;
 const snowLevels = [70, 170, 320];
 let snowTarget = snowLevels[1];
+if (innerWidth < 640){ /* на телефоне снег полегче, чтобы не грелся процессор */
+  snowTarget = snowLevels[0];
+  const snowRangeInit = document.getElementById("snowRange");
+  if (snowRangeInit) snowRangeInit.value = "0";
+}
 function sizeSnow(){
   snowW = snowCanvas.width = innerWidth;
   snowH = snowCanvas.height = innerHeight;
@@ -731,7 +804,8 @@ let confW = 0, confH = 0, particles = [];
 function sizeConfetti(){ confW = confCanvas.width = innerWidth; confH = confCanvas.height = innerHeight; }
 function burst(x, y, count = 90){
   const palette = ["#ffd76a","#ff5d73","#2ec98f","#7ab8ff","#ffffff","#ff9d5c"];
-  for (let i = 0; i < count; i++){
+  const n = innerWidth < 640 ? Math.max(18, Math.ceil(count * 0.55)) : count; /* мобильным — меньше частиц */
+  for (let i = 0; i < n; i++){
     const angle = rand(0, Math.PI * 2), power = rand(2, 9);
     particles.push({
       x, y, vx: Math.cos(angle) * power, vy: Math.sin(angle) * power - rand(2, 6),
@@ -872,14 +946,29 @@ $("#palette").addEventListener("click", e => {
   };
   tone(660, 0.1, "sine", 0.07);
 });
-treeStage.addEventListener("pointerdown", e => {
+function placeOrnamentFromEvent(e){
   const r = treeStage.getBoundingClientRect();
   const x = (e.clientX - r.left) / r.width * 100;
   const y = (e.clientY - r.top) / r.height * 100;
   if (x < 4 || x > 96 || y < 8 || y > 94) return;
   placeOrnament(x, y);
   tone(rand(700, 1100), 0.12, "sine", 0.08);
+}
+/* На тачскринах игрушка вешается только по настоящему тапу,
+   а не случайно — при прокрутке страницы пальцем по ёлке. */
+let treeTapStart = null;
+treeStage.addEventListener("pointerdown", e => {
+  if (e.pointerType === "touch"){ treeTapStart = {x:e.clientX, y:e.clientY, t:Date.now()}; return; }
+  placeOrnamentFromEvent(e);
 });
+treeStage.addEventListener("pointerup", e => {
+  if (e.pointerType !== "touch" || !treeTapStart) return;
+  const quick = Date.now() - treeTapStart.t < 350;
+  const still = Math.hypot(e.clientX - treeTapStart.x, e.clientY - treeTapStart.y) < 14;
+  if (quick && still) placeOrnamentFromEvent(e);
+  treeTapStart = null;
+});
+treeStage.addEventListener("pointercancel", () => { treeTapStart = null; });
 const treeSpots = [
   [50,18],[42,26],[58,28],[36,34],[64,36],[50,40],[30,46],[70,48],[45,52],[58,56],
   [26,60],[74,62],[40,66],[62,70],[50,74],[32,78],[68,80],[44,84],[56,88],[38,90]
@@ -1206,7 +1295,8 @@ $("#fireworksBtn2").addEventListener("click", fireworks);
 
 /* ---------- Блестящий след за курсором ---------- */
 let lastSparkle = 0;
-if (!reducedMotion){
+const finePointer = matchMedia("(pointer: fine)").matches;
+if (!reducedMotion && finePointer){ /* блёстки за курсором — только для мыши, не для пальца при скролле */
   addEventListener("pointermove", e => {
     const now = performance.now();
     if (now - lastSparkle < 70) return;
@@ -1260,7 +1350,8 @@ addEventListener("load", () => {
   const scene = document.getElementById("card");
   const tilt = document.getElementById("cardTilt");
   const card = document.getElementById("postcard");
-  if (scene && tilt && card && !reduce){
+  const finePointer2 = matchMedia("(pointer: fine)").matches;
+  if (scene && tilt && card && !reduce && finePointer2){
     scene.addEventListener("pointermove", e => {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width;
